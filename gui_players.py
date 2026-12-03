@@ -157,7 +157,7 @@ class PlayersTab(ttk.Frame):
         try:
             player = self.manager.create_player(
                 self.name_var.get(),
-``                self.team_var.get(),
+                self.team_var.get(),
                 self.jersey_var.get(),
                 self.position_var.get(),
                 season=season,
