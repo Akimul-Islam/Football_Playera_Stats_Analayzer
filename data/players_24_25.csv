@@ -1,0 +1,563 @@
+player_id,name,team,jersey,position,appearances,minutes,goals,assists,shots,passes,tackles,interceptions,clearances,clean_sheets,saves,yellow_cards,red_cards
+ARS-01,Ben White,Arsenal,1,DEF,17,1198,0,2,9,1678,20,23,38,5,0,2,0
+ARS-02,Bukayo Saka,Arsenal,2,MID,25,1735,6,10,67,643,29,15,6,2,0,3,0
+ARS-03,David Raya,Arsenal,3,GKP,38,3420,0,0,0,0,0,0,29,13,86,3,0
+ARS-04,Declan Rice,Arsenal,4,MID,35,2833,4,7,48,789,53,13,50,7,0,5,1
+ARS-05,Ethan Nwaneri,Arsenal,5,MID,26,889,4,0,24,0,11,0,4,1,0,1,0
+ARS-06,Gabriel Jesus,Arsenal,6,FWD,17,603,3,0,20,0,10,0,7,1,0,4,0
+ARS-07,Gabriel Magalhães,Arsenal,7,DEF,28,2365,3,1,22,590,25,5,89,10,0,4,0
+ARS-08,Gabriel Martinelli,Arsenal,8,MID,33,2300,8,4,55,344,23,10,16,3,0,1,0
+ARS-09,Jakub Kiwior,Arsenal,9,DEF,17,1117,1,0,3,533,22,9,57,3,0,1,0
+ARS-10,Jorginho,Arsenal,10,MID,15,702,0,0,2,0,12,0,2,1,0,5,0
+ARS-11,Jurriën Timber,Arsenal,11,DEF,30,2422,1,3,14,451,58,6,41,7,0,7,0
+ARS-12,Kai Havertz,Arsenal,12,FWD,23,1874,9,3,53,528,16,19,32,7,0,5,0
+ARS-13,Kieran Tierney,Arsenal,13,DEF,13,252,1,0,2,0,7,0,9,0,0,0,0
+ARS-14,Leandro Trossard,Arsenal,14,MID,38,2550,8,7,72,950,31,25,14,5,0,2,1
+ARS-15,Martin Ødegaard,Arsenal,15,MID,30,2328,3,8,49,1878,19,24,5,5,0,4,0
+ARS-16,Mikel Merino,Arsenal,16,MID,28,1581,7,2,38,1368,46,27,23,3,0,2,1
+ARS-17,Myles Lewis-Skelly,Arsenal,17,DEF,23,1370,1,0,3,1961,22,34,24,3,0,3,2
+ARS-18,Nathan Butler-Oyedeji,Arsenal,18,FWD,1,6,0,0,1,0,0,0,0,0,0,0,0
+ARS-19,Neto,Arsenal,19,GKP,2,180,0,0,0,0,0,0,3,0,11,0,0
+ARS-20,Oleksandr Zinchenko,Arsenal,20,DEF,15,522,0,0,10,0,6,0,9,1,0,1,0
+ARS-21,Raheem Sterling,Arsenal,21,MID,17,496,0,2,11,0,9,0,3,0,0,1,0
+ARS-22,Riccardo Calafiori,Arsenal,22,DEF,19,984,2,1,10,1204,0,13,24,0,0,4,0
+ARS-23,Takehiro Tomiyasu,Arsenal,23,DEF,1,6,0,0,1,0,0,0,1,0,0,0,0
+ARS-24,Thomas Partey,Arsenal,24,MID,35,2799,4,0,26,786,89,22,44,7,0,4,0
+ARS-25,William Saliba,Arsenal,25,DEF,35,3041,2,0,6,1550,62,26,118,12,0,2,1
+AVL-01,Amadou Onana,Aston Villa,1,MID,26,1624,3,0,17,786,55,8,40,2,0,4,0
+AVL-02,Andrés García,Aston Villa,2,DEF,7,317,0,0,2,0,9,0,8,0,0,0,0
+AVL-03,Axel Disasi,Aston Villa,3,DEF,13,853,1,0,4,0,15,0,28,2,0,3,0
+AVL-04,Boubacar Kamara,Aston Villa,4,MID,26,1725,1,0,10,1218,50,27,47,6,0,2,0
+AVL-05,Diego Carlos,Aston Villa,5,DEF,10,828,0,0,4,0,8,0,35,1,0,1,0
+AVL-06,Donyell Malen,Aston Villa,6,FWD,14,298,3,0,15,0,7,0,1,0,0,0,0
+AVL-07,Emiliano Buendía,Aston Villa,7,MID,12,89,0,0,5,0,6,0,1,0,0,1,0
+AVL-08,Emiliano Martínez,Aston Villa,8,GKP,37,3195,0,0,0,0,3,0,20,8,100,5,1
+AVL-09,Ezri Konsa,Aston Villa,9,DEF,34,2937,2,0,11,1942,34,45,107,8,0,1,0
+AVL-10,Ian Maatsen,Aston Villa,10,DEF,29,1128,1,2,19,1897,29,17,27,2,0,2,0
+AVL-11,Jacob Ramsey,Aston Villa,11,MID,29,1628,1,3,19,768,30,2,8,0,0,2,1
+AVL-12,Jhon Durán,Aston Villa,12,FWD,20,626,7,0,31,0,8,0,12,0,0,3,1
+AVL-13,John McGinn,Aston Villa,13,MID,34,2230,1,4,31,626,33,9,14,2,0,7,0
+AVL-14,Kosta Nedeljkovic,Aston Villa,14,DEF,5,121,0,0,0,0,7,0,3,0,0,0,0
+AVL-15,Lamare Bogarde,Aston Villa,15,DEF,8,475,0,0,1,0,14,0,12,0,0,2,0
+AVL-16,Leon Bailey,Aston Villa,16,MID,24,1143,1,2,28,700,7,14,8,0,0,3,0
+AVL-17,Lucas Digne,Aston Villa,17,DEF,32,2358,0,4,13,1407,65,18,84,4,0,4,0
+AVL-18,Marco Asensio,Aston Villa,18,DEF,13,745,3,1,24,0,7,0,3,2,0,2,0
+AVL-19,Marcus Rashford,Aston Villa,19,MID,25,1426,6,3,35,792,17,5,9,2,0,2,0
+AVL-20,Matty Cash,Aston Villa,20,DEF,27,2077,1,1,13,1468,56,54,58,5,0,7,0
+AVL-21,Morgan Rogers,Aston Villa,21,MID,37,3129,8,10,55,1420,43,36,18,5,0,10,0
+AVL-22,Ollie Watkins,Aston Villa,22,FWD,38,2610,16,8,84,286,10,6,14,4,0,2,0
+AVL-23,Pau Torres,Aston Villa,23,DEF,24,2020,0,0,8,261,21,1,74,5,0,2,0
+AVL-24,Robin Olsen,Aston Villa,24,GKP,4,225,0,0,0,0,1,0,3,1,8,0,0
+AVL-25,Ross Barkley,Aston Villa,25,MID,20,569,3,1,16,0,14,0,5,1,0,3,0
+AVL-26,Tyrone Mings,Aston Villa,26,DEF,14,1121,0,0,9,1027,7,42,59,3,0,1,0
+AVL-27,Youri Tielemans,Aston Villa,27,MID,36,3032,3,7,41,722,84,11,46,4,0,4,0
+BOU-01,Adam Smith,Bournemouth,1,DEF,25,1596,0,0,3,526,24,15,38,3,0,7,0
+BOU-02,Alex Scott,Bournemouth,2,MID,20,751,0,0,15,0,27,0,11,0,0,3,0
+BOU-03,Antoine Semenyo,Bournemouth,3,MID,37,3209,0,5,125,1628,55,62,34,6,0,9,0
+BOU-04,Ben Winterburn,Bournemouth,4,MID,4,22,0,0,0,0,0,0,0,0,0,0,0
+BOU-05,Dango Ouattara,Bournemouth,5,MID,32,2006,7,0,62,1137,35,44,48,2,0,3,0
+BOU-06,Daniel Jebbison,Bournemouth,6,FWD,16,105,1,0,5,0,5,0,1,0,0,1,0
+BOU-07,David Brooks,Bournemouth,7,MID,29,949,2,0,25,1601,14,51,9,0,0,3,0
+BOU-08,Dean Huijsen,Bournemouth,8,DEF,32,2422,3,2,18,1476,36,25,194,7,0,10,0
+BOU-09,Enes Ünal,Bournemouth,9,FWD,17,331,2,0,20,0,1,0,6,0,0,2,0
+BOU-10,Evanilson,Bournemouth,10,FWD,31,2335,0,1,73,1633,16,24,21,2,0,1,1
+BOU-11,Illia Zabarnyi,Bournemouth,11,DEF,36,3113,0,0,12,680,52,9,179,8,0,4,1
+BOU-12,James Hill,Bournemouth,12,DEF,10,448,0,0,6,0,15,0,31,0,0,1,0
+BOU-13,Julián Araujo,Bournemouth,13,DEF,12,497,0,0,0,0,10,0,16,0,0,2,0
+BOU-14,Julio Soler,Bournemouth,14,DEF,3,9,0,0,0,0,1,0,0,0,0,0,0
+BOU-15,Justin Kluivert,Bournemouth,15,MID,34,2356,0,0,63,501,23,6,23,1,0,8,0
+BOU-16,Kepa,Bournemouth,16,GKP,31,2790,0,0,1,0,1,0,36,8,97,3,0
+BOU-17,Lewis Cook,Bournemouth,17,MID,36,2978,1,3,14,1934,81,13,66,5,0,8,1
+BOU-18,Lloyd Kelly,Bournemouth,18,DEF,10,301,0,1,3,0,5,0,15,0,0,2,0
+BOU-19,Luis Sinisterra,Bournemouth,19,MID,12,230,1,0,13,0,7,0,7,0,0,0,0
+BOU-20,Marcos Senesi,Bournemouth,20,DEF,17,1108,0,0,3,446,39,5,58,1,0,5,0
+BOU-21,Marcus Tavernier,Bournemouth,21,MID,29,1938,3,5,57,589,44,27,9,0,0,6,0
+BOU-22,Mark Travers,Bournemouth,22,GKP,5,450,0,0,0,0,0,0,9,1,20,0,0
+BOU-23,Max Aarons,Bournemouth,23,DEF,3,85,0,0,0,0,2,0,0,0,0,0,0
+BOU-24,Milos Kerkez,Bournemouth,24,DEF,38,3342,2,5,19,1155,52,9,99,9,0,4,0
+BOU-25,Philip Billing,Bournemouth,25,MID,10,176,0,0,5,0,14,0,2,0,0,1,0
+BOU-26,Remy Rees-Dottin,Bournemouth,26,FWD,1,1,0,0,0,0,0,0,0,0,0,0,0
+BOU-27,Ryan Christie,Bournemouth,27,MID,29,2131,2,3,33,620,54,17,49,4,0,9,0
+BOU-28,Tyler Adams,Bournemouth,28,MID,28,1965,0,3,9,586,83,8,37,4,0,7,0
+BOU-29,Zain Silcott-Duberry,Bournemouth,29,FWD,1,1,0,0,0,0,1,0,0,0,0,0,0
+BRE-01,Ben Mee,Brentford,1,DEF,7,181,0,0,0,0,2,0,7,0,0,2,0
+BRE-02,Bryan Mbeumo,Brentford,2,MID,38,3415,20,7,85,598,49,3,51,8,0,3,0
+BRE-03,Christian Nørgaard,Brentford,3,MID,34,2829,5,0,39,330,79,7,64,4,0,8,1
+BRE-04,Ethan Pinnock,Brentford,4,DEF,22,1913,2,0,10,341,35,1,139,2,0,2,0
+BRE-05,Fábio Carvalho,Brentford,5,FWD,19,446,2,1,12,0,13,0,2,0,0,1,0
+BRE-06,Frank Onyeka,Brentford,6,MID,2,23,0,0,0,0,0,0,0,0,0,0,0
+BRE-07,Gustavo Nunes,Brentford,7,FWD,3,11,0,0,0,0,3,0,2,0,0,0,0
+BRE-08,Hákon Valdimarsson,Brentford,8,GKP,2,144,0,0,0,0,0,0,3,0,3,0,0
+BRE-09,Igor Thiago,Brentford,9,FWD,8,168,0,0,2,0,5,0,3,0,0,0,0
+BRE-10,Jayden Meghoma,Brentford,10,DEF,1,4,0,0,0,0,0,0,0,0,0,0,0
+BRE-11,Keane Lewis-Potter,Brentford,11,MID,38,3101,1,3,28,767,49,32,66,7,0,7,0
+BRE-12,Kevin Schade,Brentford,12,MID,38,2301,0,2,55,1038,39,12,0,2,0,3,0
+BRE-13,Kim Ji-Soo,Brentford,13,DEF,3,28,0,0,0,0,0,0,2,0,0,0,0
+BRE-14,Kristoffer Ajer,Brentford,14,DEF,24,1441,0,0,9,731,26,3,47,1,0,5,0
+BRE-15,Mads Roerslev,Brentford,15,DEF,19,1096,0,0,5,1214,18,24,31,2,0,2,0
+BRE-16,Mark Flekken,Brentford,16,GKP,37,3276,0,2,0,0,4,0,46,7,153,1,0
+BRE-17,Mathias Jensen,Brentford,17,MID,24,852,0,2,6,0,14,0,13,1,0,2,0
+BRE-18,Michael Kayode,Brentford,18,DEF,12,528,0,0,2,0,17,0,17,1,0,2,0
+BRE-19,Mikkel Damsgaard,Brentford,19,MID,38,2926,2,10,35,1350,83,45,0,2,0,2,0
+BRE-20,Nathan Collins,Brentford,20,DEF,38,3420,2,3,17,850,40,31,220,8,0,5,0
+BRE-21,Paris Maghoma,Brentford,21,MID,8,112,0,0,1,0,2,0,1,0,0,0,0
+BRE-22,Rico Henry,Brentford,22,DEF,5,94,0,0,0,0,2,0,2,0,0,0,0
+BRE-23,Ryan Trevitt,Brentford,23,MID,1,3,0,0,0,0,1,0,0,0,0,0,0
+BRE-24,Sepp van den Berg,Brentford,24,DEF,31,2588,0,0,20,332,39,8,131,5,0,3,0
+BRE-25,Vitaly Janelt,Brentford,25,MID,32,2266,1,3,14,473,38,8,48,1,0,3,0
+BRE-26,Yehor Yarmoliuk,Brentford,26,MID,31,1442,0,0,9,563,49,8,31,2,0,6,0
+BRE-27,Yoane Wissa,Brentford,27,FWD,35,2927,19,0,90,1933,22,23,19,5,0,5,0
+BRE-28,Yunus Konak,Brentford,28,MID,10,36,0,0,1,0,4,0,0,0,0,0,0
+BHA-01,Jakub Moder,Brighton & Hove Albion,1,MID,4,9,0,0,0,0,1,0,3,0,0,0,0
+BHA-02,James Milner,Brighton & Hove Albion,2,MID,4,173,0,0,2,0,5,0,2,0,0,1,0
+BHA-03,Adam Webster,Brighton & Hove Albion,3,DEF,14,888,0,0,5,0,10,0,40,3,0,1,0
+BHA-04,Bart Verbruggen,Brighton & Hove Albion,4,GKP,36,3240,0,0,0,0,0,0,46,7,91,6,0
+BHA-05,Billy Gilmour,Brighton & Hove Albion,5,MID,2,97,0,0,1,0,3,0,1,0,0,0,0
+BHA-06,Brajan Gruda,Brighton & Hove Albion,6,MID,21,681,1,4,11,0,16,0,5,0,0,0,0
+BHA-07,Carlos Baleba,Brighton & Hove Albion,7,MID,34,2670,3,1,44,629,79,8,43,4,0,6,1
+BHA-08,Danny Welbeck,Brighton & Hove Albion,8,FWD,30,2122,10,0,60,1502,26,33,14,2,0,5,0
+BHA-09,Diego Gómez,Brighton & Hove Albion,9,MID,16,512,1,0,9,0,21,0,10,0,0,0,0
+BHA-10,Eiran Cashin,Brighton & Hove Albion,10,DEF,2,19,0,0,0,0,0,0,2,0,0,0,0
+BHA-11,Ferdi Kadioglu,Brighton & Hove Albion,11,DEF,6,388,1,0,4,0,10,0,17,1,0,1,0
+BHA-12,Georginio Rutter,Brighton & Hove Albion,12,MID,28,1666,5,3,50,310,39,5,12,0,0,2,0
+BHA-13,Harry Howell,Brighton & Hove Albion,13,MID,1,6,0,0,0,0,1,0,0,0,0,0,0
+BHA-14,Igor Julio,Brighton & Hove Albion,14,DEF,13,960,0,0,1,691,5,20,38,1,0,4,0
+BHA-15,Jack Hinshelwood,Brighton & Hove Albion,15,MID,26,1846,5,2,18,938,27,13,37,2,0,5,0
+BHA-16,Jan Paul van Hecke,Brighton & Hove Albion,16,DEF,34,2959,1,0,17,958,45,16,139,7,0,6,1
+BHA-17,Jason Steele,Brighton & Hove Albion,17,GKP,2,180,0,0,0,0,0,0,3,1,3,0,0
+BHA-18,Jeremy Sarmiento,Brighton & Hove Albion,18,MID,1,8,0,0,0,0,0,0,0,0,0,0,0
+BHA-19,João Pedro,Brighton & Hove Albion,19,FWD,27,1953,10,0,47,789,16,14,12,2,0,4,1
+BHA-20,Joël Veltman,Brighton & Hove Albion,20,DEF,21,1699,0,0,6,2528,43,44,62,5,0,5,0
+BHA-21,Kaoru Mitoma,Brighton & Hove Albion,21,FWD,36,2608,10,4,57,1048,45,21,7,3,0,1,0
+BHA-22,Lewis Dunk,Brighton & Hove Albion,22,DEF,25,2083,0,0,12,1313,17,18,78,3,0,5,0
+BHA-23,Mats Wieffer,Brighton & Hove Albion,23,MID,25,1008,1,0,9,1210,58,22,25,2,0,6,0
+BHA-24,Matt O'Riley,Brighton & Hove Albion,24,MID,21,937,2,0,22,1370,16,33,9,0,0,1,0
+BHA-25,Pervis Estupiñán,Brighton & Hove Albion,25,DEF,30,2403,1,1,28,852,65,9,57,3,0,5,0
+BHA-26,Simon Adingra,Brighton & Hove Albion,26,MID,29,1091,2,2,33,833,23,5,6,0,0,0,0
+BHA-27,Solly March,Brighton & Hove Albion,27,MID,8,162,0,0,2,0,6,0,1,0,0,2,0
+BHA-28,Tariq Lamptey,Brighton & Hove Albion,28,DEF,15,860,2,2,6,0,17,0,21,1,0,0,0
+BHA-29,Yankuba Minteh,Brighton & Hove Albion,29,MID,32,1841,6,4,34,900,48,20,28,1,0,6,0
+BHA-30,Yasin Ayari,Brighton & Hove Albion,30,MID,34,1966,2,1,28,739,59,13,25,1,0,4,0
+CHE-01,Benoît Badiashile,Chelsea,1,DEF,5,333,0,0,0,0,9,0,12,0,0,0,0
+CHE-02,Christopher Nkunku,Chelsea,2,MID,27,911,3,0,25,547,12,12,9,0,0,2,0
+CHE-03,Cole Palmer,Chelsea,3,MID,37,3195,15,8,126,1067,34,13,19,5,0,7,0
+CHE-04,Enzo Fernández,Chelsea,4,MID,36,2946,6,7,53,375,65,5,20,7,0,8,0
+CHE-05,Filip Jørgensen,Chelsea,5,GKP,6,540,0,0,0,0,0,0,0,1,20,0,0
+CHE-06,Jadon Sancho,Chelsea,6,MID,31,1764,3,0,24,605,13,4,7,3,0,2,0
+CHE-07,João Félix,Chelsea,7,FWD,12,364,1,1,20,0,8,0,2,0,0,2,0
+CHE-08,Josh Acheampong,Chelsea,8,DEF,4,169,0,0,2,0,2,0,1,0,0,1,0
+CHE-09,Kiernan Dewsbury-Hall,Chelsea,9,MID,13,259,0,1,1,0,8,0,7,0,0,0,0
+CHE-10,Levi Colwill,Chelsea,10,DEF,35,3149,2,1,17,1378,47,41,116,10,0,9,0
+CHE-11,Malo Gusto,Chelsea,11,DEF,32,1858,0,0,22,1722,45,9,40,4,0,4,0
+CHE-12,Marc Cucurella,Chelsea,12,DEF,36,2989,5,1,24,1741,67,28,80,9,0,8,1
+CHE-13,Marc Guiu,Chelsea,13,DEF,3,71,0,0,0,0,1,0,0,0,0,0,0
+CHE-14,Mathis Amougou,Chelsea,14,MID,1,7,0,0,0,0,0,0,0,0,0,0,0
+CHE-15,Moisés Caicedo,Chelsea,15,MID,38,3356,1,2,20,1213,114,23,53,10,0,11,0
+CHE-16,Mykhailo Mudryk,Chelsea,16,MID,7,145,0,0,1,0,2,0,1,0,0,0,0
+CHE-17,Nicolas Jackson,Chelsea,17,FWD,30,2238,10,5,76,599,22,10,15,0,0,7,1
+CHE-18,Noni Madueke,Chelsea,18,MID,32,2046,7,3,80,1091,25,23,10,2,0,3,0
+CHE-19,Pedro Neto,Chelsea,19,MID,35,2268,4,0,59,1440,23,36,4,4,0,8,0
+CHE-20,Reece James,Chelsea,20,DEF,19,1064,1,0,11,479,10,9,21,2,0,1,0
+CHE-21,Renato Veiga,Chelsea,21,MID,7,177,0,0,3,0,9,0,2,1,0,2,0
+CHE-22,Robert Sánchez,Chelsea,22,GKP,32,2880,0,0,0,0,0,0,36,10,95,5,0
+CHE-23,Roméo Lavia,Chelsea,23,MID,16,801,0,1,2,0,22,0,10,0,0,4,0
+CHE-24,Shumaira Mheuka,Chelsea,24,FWD,1,1,0,0,1,0,0,0,0,0,0,0,0
+CHE-25,Tosin Adarabioyo,Chelsea,25,DEF,22,1404,1,1,13,1665,17,25,79,7,0,4,0
+CHE-26,Trevoh Chalobah,Chelsea,26,DEF,25,1974,3,1,18,1056,31,32,104,5,0,3,0
+CHE-27,Tyrique George,Chelsea,27,FWD,8,178,1,0,3,0,2,0,1,0,0,1,0
+CHE-28,Wesley Fofana,Chelsea,28,DEF,14,1176,0,0,3,1003,13,31,52,1,0,7,0
+CRY-01,Adam Wharton,Crystal Palace,1,MID,20,1326,0,2,13,679,34,20,27,0,0,2,0
+CRY-02,Asher Agbinone,Crystal Palace,2,FWD,2,4,0,0,1,0,2,0,0,0,0,0,0
+CRY-03,Ben Chilwell,Crystal Palace,3,DEF,8,254,1,0,5,0,7,0,11,0,0,1,0
+CRY-04,Caleb Kporha,Crystal Palace,4,DEF,2,11,0,0,0,0,2,0,1,0,0,0,0
+CRY-05,Chadi Riad,Crystal Palace,5,DEF,1,90,0,0,0,0,5,0,0,0,0,0,0
+CRY-06,Cheick Doucouré,Crystal Palace,6,MID,13,445,0,0,7,0,16,0,10,0,0,1,0
+CRY-07,Chris Richards,Crystal Palace,7,DEF,24,1924,1,0,12,484,47,5,113,7,0,2,1
+CRY-08,Daichi Kamada,Crystal Palace,8,MID,34,1553,0,0,20,1994,47,27,14,2,0,4,1
+CRY-09,Daniel Muñoz,Crystal Palace,9,DEF,37,3233,4,5,37,485,123,5,94,11,0,10,0
+CRY-10,Dean Henderson,Crystal Palace,10,GKP,38,3420,0,0,1,0,2,0,40,11,104,3,0
+CRY-11,Eberechi Eze,Crystal Palace,11,MID,34,2600,8,8,102,235,39,3,8,2,0,1,0
+CRY-12,Eddie Nketiah,Crystal Palace,12,FWD,29,1026,3,0,43,987,15,18,10,0,0,4,1
+CRY-13,Ismaïla Sarr,Crystal Palace,13,MID,38,2714,8,6,59,755,22,9,38,3,0,4,0
+CRY-14,Jean-Philippe Mateta,Crystal Palace,14,FWD,37,2654,14,2,70,551,18,10,22,4,0,2,0
+CRY-15,Jefferson Lerma,Crystal Palace,15,MID,33,2277,0,1,26,732,35,28,78,3,0,9,0
+CRY-16,Jeffrey Schlupp,Crystal Palace,16,MID,12,95,0,0,4,0,2,0,1,0,0,0,0
+CRY-17,Joel Ward,Crystal Palace,17,DEF,2,72,0,0,0,0,2,0,3,0,0,1,0
+CRY-18,Jordan Ayew,Crystal Palace,18,MID,31,1664,5,0,33,774,0,19,18,0,0,6,0
+CRY-19,Justin Devenny,Crystal Palace,19,MID,23,496,1,1,10,0,17,0,11,0,0,1,0
+CRY-20,Marc Guéhi,Crystal Palace,20,DEF,34,3059,3,2,15,713,61,14,156,11,0,7,1
+CRY-21,Matheus França,Crystal Palace,21,MID,4,52,1,0,6,0,2,0,1,0,0,0,0
+CRY-22,Maxence Lacroix,Crystal Palace,22,DEF,35,3118,1,1,30,1948,68,38,203,11,0,5,0
+CRY-23,Nathaniel Clyne,Crystal Palace,23,DEF,13,481,0,0,2,0,12,0,13,0,0,1,0
+CRY-24,Romain Esse,Crystal Palace,24,MID,7,135,1,1,1,0,9,0,1,0,0,0,0
+CRY-25,Tyrick Mitchell,Crystal Palace,25,DEF,37,3102,0,5,12,675,91,7,95,7,0,2,0
+CRY-26,Will Hughes,Crystal Palace,26,MID,33,2118,0,3,22,2547,66,21,26,2,0,11,0
+EVE-01,Abdoulaye Doucouré,Everton,1,MID,33,2577,3,2,31,875,48,10,19,6,0,3,1
+EVE-02,Adam Armstrong,Everton,2,FWD,20,1252,2,2,26,269,12,3,8,1,0,4,0
+EVE-03,Armando Broja,Everton,3,FWD,10,331,0,0,4,0,3,0,4,0,0,1,0
+EVE-04,Ashley Young,Everton,4,DEF,32,1869,1,3,6,671,58,23,56,7,0,7,1
+EVE-05,Beto,Everton,5,FWD,30,1528,8,0,49,955,14,6,24,1,0,2,0
+EVE-06,Carlos Alcaraz,Everton,6,MID,16,770,2,3,27,0,11,0,10,0,0,4,0
+EVE-07,Dominic Calvert-Lewin,Everton,7,FWD,26,1613,3,1,50,353,9,1,23,3,0,2,0
+EVE-08,Dwight McNeil,Everton,8,MID,21,1371,4,0,25,914,13,11,2,3,0,1,0
+EVE-09,Harrison Armstrong,Everton,9,MID,3,47,0,0,1,0,0,0,1,0,0,1,0
+EVE-10,Idrissa Gueye,Everton,10,MID,37,3067,0,3,27,713,133,4,34,11,0,9,0
+EVE-11,Iliman Ndiaye,Everton,11,FWD,33,2440,9,0,37,1634,53,13,15,7,0,3,0
+EVE-12,Jack Harrison,Everton,12,MID,34,2083,1,0,29,943,32,16,31,2,0,0,0
+EVE-13,Jake O'Brien,Everton,13,MID,20,1569,2,0,6,729,26,6,89,5,0,5,0
+EVE-14,James Garner,Everton,14,MID,21,1594,0,1,12,1233,47,46,34,4,0,5,0
+EVE-15,James Tarkowski,Everton,15,DEF,33,2924,1,0,15,875,64,13,209,10,0,6,0
+EVE-16,Jarrad Branthwaite,Everton,16,DEF,30,2510,0,1,10,700,36,16,188,8,0,4,0
+EVE-17,Jesper Lindstrøm,Everton,17,MID,25,1240,0,1,28,1031,45,20,14,1,0,2,0
+EVE-18,Jordan Pickford,Everton,18,GKP,38,3420,0,0,0,0,1,0,52,12,122,7,0
+EVE-19,Michael Keane,Everton,19,DEF,14,1046,3,0,10,797,12,10,65,3,0,5,0
+EVE-20,Nathan Patterson,Everton,20,DEF,10,345,0,0,1,0,11,0,5,0,0,1,0
+EVE-21,Orel Mangala,Everton,21,MID,19,1255,1,0,16,999,16,30,21,3,0,2,0
+EVE-22,Roman Dixon,Everton,22,DEF,1,90,0,0,0,0,5,0,2,0,0,0,0
+EVE-23,Séamus Coleman,Everton,23,DEF,5,215,0,0,1,0,3,0,7,0,0,1,0
+EVE-24,Tim Iroegbunam,Everton,24,MID,18,564,0,0,5,0,29,0,11,0,0,4,0
+EVE-25,Vitalii Mykolenko,Everton,25,DEF,35,3084,1,0,14,1015,63,27,135,10,0,4,0
+EVE-26,Youssef Chermiti,Everton,26,FWD,4,42,0,0,3,0,0,0,0,0,0,1,0
+FUL-01,Adama Traoré,Fulham,1,MID,36,1769,2,7,39,484,20,1,4,0,0,3,0
+FUL-02,Alex Iwobi,Fulham,2,MID,38,2994,9,0,68,1376,44,14,28,2,0,1,0
+FUL-03,Andreas Pereira,Fulham,3,MID,33,2022,2,4,39,1541,24,21,16,1,0,8,0
+FUL-04,Antonee Robinson,Fulham,4,DEF,36,3167,0,10,16,1079,95,19,123,5,0,8,0
+FUL-05,Bernd Leno,Fulham,5,GKP,38,3420,0,1,0,0,2,0,32,5,110,5,0
+FUL-06,Calvin Bassey,Fulham,6,DEF,35,3074,1,0,14,247,54,2,113,5,0,7,0
+FUL-07,Carlos Vinícius,Fulham,7,MID,3,13,0,0,1,0,0,0,0,0,0,0,0
+FUL-08,Emile Smith Rowe,Fulham,8,MID,34,2061,6,3,37,996,31,12,16,0,0,3,0
+FUL-09,Harrison Reed,Fulham,9,MID,12,92,0,0,3,0,6,0,2,0,0,2,0
+FUL-10,Harry Wilson,Fulham,10,MID,25,1157,6,0,43,1003,20,9,9,0,0,2,0
+FUL-11,Issa Diop,Fulham,11,DEF,21,1335,0,0,5,370,26,7,70,1,0,2,0
+FUL-12,Jay Stansfield,Fulham,12,FWD,1,1,0,0,0,0,0,0,0,0,0,0,0
+FUL-13,Joachim Andersen,Fulham,13,DEF,30,2663,0,0,20,338,0,6,193,4,0,7,1
+FUL-14,Jorge Cuenca,Fulham,14,DEF,8,350,0,0,1,0,6,0,26,0,0,0,0
+FUL-15,Josh King,Fulham,15,GKP,8,126,0,0,3,0,7,0,1,0,0,0,0
+FUL-16,Kenny Tete,Fulham,16,DEF,22,1779,0,2,24,1028,56,7,62,2,0,5,0
+FUL-17,Martial Godo,Fulham,17,FWD,2,21,0,0,0,0,0,0,0,0,0,0,0
+FUL-18,Raúl Jiménez,Fulham,18,FWD,38,2505,0,3,96,615,35,10,23,0,0,4,0
+FUL-19,Reiss Nelson,Fulham,19,MID,12,488,1,1,12,0,9,0,2,0,0,1,0
+FUL-20,Rodrigo Muniz,Fulham,20,FWD,31,951,8,1,39,999,10,30,14,0,0,1,0
+FUL-21,Ryan Sessegnon,Fulham,21,DEF,16,580,4,2,14,0,27,0,13,0,0,1,0
+FUL-22,Sander Berge,Fulham,22,MID,31,2227,0,0,3,1463,50,34,37,3,0,6,0
+FUL-23,Sasa Lukic,Fulham,23,MID,30,2355,0,2,18,763,68,6,32,0,0,12,0
+FUL-24,Timothy Castagne,Fulham,24,DEF,24,1643,0,1,8,1353,46,23,75,3,0,1,0
+FUL-25,Tom Cairney,Fulham,25,MID,25,615,2,0,11,0,13,0,3,0,0,3,1
+FUL-26,Willian,Fulham,26,FWD,10,253,0,0,7,0,4,0,1,0,0,0,0
+IPS-01,Alex Palmer,Ipswich Town,1,MID,13,1170,0,0,0,0,0,0,21,0,45,2,0
+IPS-02,Ali Al-Hamadi,Ipswich Town,2,FWD,11,125,0,0,4,0,1,0,2,0,0,3,0
+IPS-03,Arijanet Muric,Ipswich Town,3,GKP,18,1620,0,0,0,0,0,0,20,1,69,1,0
+IPS-04,Axel Tuanzebe,Ipswich Town,4,DEF,22,1717,0,0,4,1011,31,12,54,1,0,3,1
+IPS-05,Ben Godfrey,Ipswich Town,5,DEF,3,159,0,0,0,0,1,0,3,0,0,1,0
+IPS-06,Ben Johnson,Ipswich Town,6,DEF,23,1348,1,2,7,590,38,16,53,0,0,3,1
+IPS-07,Cameron Burgess,Ipswich Town,7,DEF,18,1540,0,2,10,1300,17,46,125,0,0,0,0
+IPS-08,Christian Walton,Ipswich Town,8,GKP,7,630,0,0,0,0,0,0,4,1,20,0,0
+IPS-09,Conor Chaplin,Ipswich Town,9,MID,22,854,1,1,16,0,15,0,3,0,0,2,0
+IPS-10,Conor Townsend,Ipswich Town,10,DEF,6,335,0,0,1,0,11,0,14,0,0,1,0
+IPS-11,Dara O'Shea,Ipswich Town,11,DEF,35,3123,0,0,22,224,49,4,218,2,0,6,0
+IPS-12,George Edmundson,Ipswich Town,12,DEF,1,1,0,0,0,0,0,0,0,0,0,0,0
+IPS-13,George Hirst,Ipswich Town,13,FWD,26,649,3,0,14,0,3,0,10,0,0,3,0
+IPS-14,Harry Clarke,Ipswich Town,14,DEF,7,378,0,0,1,0,5,0,12,0,0,1,1
+IPS-15,Jack Clarke,Ipswich Town,15,FWD,32,1170,0,4,17,513,32,10,23,0,0,2,0
+IPS-16,Jack Taylor,Ipswich Town,16,MID,32,838,1,0,19,0,20,0,21,0,0,4,0
+IPS-17,Jacob Greaves,Ipswich Town,17,DEF,25,2205,1,0,10,844,40,13,144,2,0,5,0
+IPS-18,Jaden Philogene,Ipswich Town,18,MID,21,800,2,0,19,0,25,0,8,1,0,3,1
+IPS-19,Jens Cajuste,Ipswich Town,19,MID,30,1976,1,1,12,348,44,12,33,0,0,2,0
+IPS-20,Julio Enciso,Ipswich Town,20,MID,25,1164,2,3,52,700,12,4,7,0,0,3,0
+IPS-21,Kalvin Phillips,Ipswich Town,21,MID,19,1239,0,0,11,328,35,6,35,1,0,4,1
+IPS-22,Leif Davis,Ipswich Town,22,DEF,33,2746,1,2,16,757,46,18,71,2,0,5,1
+IPS-23,Liam Delap,Ipswich Town,23,FWD,37,2612,0,2,68,1314,11,32,28,0,0,12,0
+IPS-24,Luke Woolfenden,Ipswich Town,24,DEF,15,1186,0,0,1,442,9,4,76,1,0,2,0
+IPS-25,Marcus Harness,Ipswich Town,25,MID,2,43,0,0,0,0,1,0,1,0,0,0,0
+IPS-26,Massimo Luongo,Ipswich Town,26,MID,11,197,0,0,0,0,9,0,2,0,0,0,0
+IPS-27,Nathan Broadhead,Ipswich Town,27,MID,18,696,2,0,13,0,9,0,5,0,0,1,0
+IPS-28,Omari Hutchinson,Ipswich Town,28,MID,31,2590,3,2,45,483,32,21,7,0,0,5,0
+IPS-29,Sam Morsy,Ipswich Town,29,MID,33,2753,1,1,13,187,68,6,44,1,0,10,0
+IPS-30,Sam Szmodics,Ipswich Town,30,FWD,20,1001,4,0,21,1189,16,21,12,0,0,2,0
+LEI-01,Abdul Fatawu,Leicester City,1,MID,11,577,0,2,13,0,21,0,12,0,0,0,0
+LEI-02,Bilal El Khannouss,Leicester City,2,MID,32,2193,2,3,30,930,50,19,9,1,0,4,0
+LEI-03,Bobby De Cordova-Reid,Leicester City,3,MID,23,742,1,2,7,0,9,0,10,0,0,2,0
+LEI-04,Boubakary Soumaré,Leicester City,4,MID,31,2170,0,0,7,571,37,4,33,1,0,8,0
+LEI-05,Caleb Okoli,Leicester City,5,DEF,19,1122,1,0,4,755,25,13,76,1,0,4,0
+LEI-06,Conor Coady,Leicester City,6,DEF,22,1713,1,0,2,558,13,9,71,2,0,3,0
+LEI-07,Danny Ward,Leicester City,7,GKP,2,135,0,0,0,0,0,0,1,0,4,0,0
+LEI-08,Facundo Buonanotte,Leicester City,8,MID,31,1513,5,2,36,1104,53,32,12,0,0,8,0
+LEI-09,Hamza Choudhury,Leicester City,9,MID,4,130,0,0,0,0,1,0,2,0,0,0,0
+LEI-10,Harry Winks,Leicester City,10,MID,22,1540,0,2,10,548,24,6,18,0,0,4,0
+LEI-11,Jake Evans,Leicester City,11,FWD,4,21,0,0,0,0,1,0,0,0,0,0,0
+LEI-12,Jakub Stolarczyk,Leicester City,12,GKP,10,900,0,0,0,0,2,0,16,2,28,1,0
+LEI-13,James Justin,Leicester City,13,DEF,36,2920,2,2,25,1147,58,12,115,2,0,6,0
+LEI-14,Jamie Vardy,Leicester City,14,FWD,35,2839,9,0,58,1683,19,56,24,0,0,5,0
+LEI-15,Jannik Vestergaard,Leicester City,15,DEF,18,1395,0,0,3,1184,22,27,74,0,0,5,0
+LEI-16,Jeremy Monga,Leicester City,16,FWD,7,105,0,0,3,0,2,0,1,0,0,0,0
+LEI-17,Kasey McAteer,Leicester City,17,MID,18,852,1,1,13,0,23,0,13,0,0,3,0
+LEI-18,Luke Thomas,Leicester City,18,DEF,14,1112,0,0,5,559,31,19,45,2,0,3,0
+LEI-19,Mads Hermansen,Leicester City,19,GKP,27,2385,0,0,0,0,1,0,33,1,103,1,0
+LEI-20,Michael Golding,Leicester City,20,MID,1,1,0,0,0,0,0,0,0,0,0,0,0
+LEI-21,Odsonne Édouard,Leicester City,21,FWD,6,142,0,0,5,0,2,0,2,0,0,0,0
+LEI-22,Olabade Aluko,Leicester City,22,DEF,1,1,0,0,0,0,1,0,0,0,0,0,0
+LEI-23,Oliver Skipp,Leicester City,23,MID,24,1120,0,0,5,414,21,8,10,1,0,8,0
+LEI-24,Patson Daka,Leicester City,24,FWD,23,721,1,0,15,0,19,0,11,0,0,0,0
+LEI-25,Ricardo Pereira,Leicester City,25,DEF,10,385,0,0,2,0,13,0,11,0,0,1,0
+LEI-26,Stephy Mavididi,Leicester City,26,MID,30,1613,4,1,26,2124,34,30,13,0,0,2,0
+LEI-27,Victor Kristiansen,Leicester City,27,DEF,30,2489,0,1,3,2923,87,56,66,1,0,1,0
+LEI-28,Wilfred Ndidi,Leicester City,28,MID,28,2336,0,5,22,890,85,22,74,2,0,8,0
+LEI-29,Will Alves,Leicester City,29,FWD,1,1,0,0,0,0,0,0,0,0,0,0,0
+LEI-30,Wout Faes,Leicester City,30,DEF,34,2812,1,0,12,444,42,11,184,3,0,4,0
+LEI-31,Woyo Coulibaly,Leicester City,31,DEF,4,107,0,0,2,0,6,0,1,0,0,1,0
+LIV-01,Alexis Mac Allister,Liverpool,1,MID,35,2607,5,5,38,854,95,11,0,9,0,6,0
+LIV-02,Alisson Becker,Liverpool,2,GKP,28,2509,0,0,0,0,1,0,31,9,78,0,0
+LIV-03,Andy Robertson,Liverpool,3,DEF,33,2492,0,0,15,632,39,6,42,6,0,3,1
+LIV-04,Caoimhín Kelleher,Liverpool,4,GKP,10,900,0,0,0,0,0,0,3,4,27,0,0
+LIV-05,Cody Gakpo,Liverpool,5,FWD,35,1938,10,4,57,1310,0,11,16,1,0,5,0
+LIV-06,Conor Bradley,Liverpool,6,DEF,19,748,0,2,10,0,14,0,25,0,0,4,0
+LIV-07,Curtis Jones,Liverpool,7,MID,33,1710,3,3,34,718,39,18,8,1,0,1,1
+LIV-08,Darwin Núñez,Liverpool,8,FWD,30,1118,5,0,34,348,21,5,11,0,0,8,0
+LIV-09,Diogo Jota,Liverpool,9,FWD,26,1194,6,3,51,979,14,21,6,1,0,2,0
+LIV-10,Dominik Szoboszlai,Liverpool,10,MID,36,2496,6,6,67,505,38,6,14,8,0,6,0
+LIV-11,Federico Chiesa,Liverpool,11,FWD,6,104,0,0,5,0,1,0,1,0,0,0,0
+LIV-12,Harvey Elliott,Liverpool,12,MID,18,360,1,2,17,0,5,0,3,0,0,1,0
+LIV-13,Ibrahima Konaté,Liverpool,13,DEF,31,2565,1,2,19,1401,40,48,125,11,0,5,0
+LIV-14,Jarell Quansah,Liverpool,14,DEF,13,488,0,0,1,0,12,0,27,0,0,2,0
+LIV-15,Jayden Danns,Liverpool,15,MID,1,10,0,0,0,0,0,0,0,0,0,0,0
+LIV-16,Joe Gomez,Liverpool,16,DEF,9,519,0,0,3,0,13,0,19,1,0,1,0
+LIV-17,Kostas Tsimikas,Liverpool,17,DEF,18,833,0,0,4,0,31,0,17,2,0,2,0
+LIV-18,Luis Díaz,Liverpool,18,MID,36,2410,0,5,71,517,39,21,7,4,0,2,0
+LIV-19,Mohamed Salah,Liverpool,19,MID,38,3377,29,18,130,769,21,4,5,8,0,1,0
+LIV-20,Ryan Gravenberch,Liverpool,20,MID,37,3168,0,4,20,747,69,26,57,11,0,6,1
+LIV-21,Trent Alexander-Arnold,Liverpool,21,DEF,33,2377,3,6,45,1094,72,29,48,4,0,5,0
+LIV-22,Virgil van Dijk,Liverpool,22,DEF,37,3330,3,0,27,972,38,44,190,14,0,5,0
+LIV-23,Vítezslav Jaros,Liverpool,23,GKP,1,11,0,0,0,0,0,0,1,0,1,0,0
+LIV-24,Wataru Endo,Liverpool,24,MID,20,261,0,0,0,0,12,0,8,0,0,0,0
+MCI-01,Abdukodir Khusanov,Manchester City,1,DEF,6,504,0,0,1,0,5,0,28,2,0,1,0
+MCI-02,Bernardo Silva,Manchester City,2,MID,33,2667,4,0,32,264,56,4,0,9,0,7,0
+MCI-03,Claudio Echeverri,Manchester City,3,FWD,1,5,0,0,0,0,1,0,0,0,0,0,0
+MCI-04,Divin Mubama,Manchester City,4,FWD,1,27,0,0,1,0,0,0,0,0,0,0,0
+MCI-05,Ederson,Manchester City,5,GKP,26,2321,0,0,0,0,0,0,16,10,54,4,0
+MCI-06,Erling Haaland,Manchester City,6,FWD,31,2741,22,3,108,1032,11,24,22,6,0,2,0
+MCI-07,Ilkay Gündogan,Manchester City,7,MID,33,2227,1,0,27,1701,25,41,22,3,0,1,0
+MCI-08,Jack Grealish,Manchester City,8,MID,20,715,1,0,15,0,9,0,5,1,0,3,0
+MCI-09,Jahmai Simpson-Pusey,Manchester City,9,DEF,2,95,0,0,0,0,1,0,2,0,0,1,0
+MCI-10,James McAtee,Manchester City,10,MID,15,342,3,0,12,0,5,0,1,0,0,1,0
+MCI-11,Jérémy Doku,Manchester City,11,MID,29,1513,3,6,29,2054,31,34,2,3,0,1,0
+MCI-12,John Stones,Manchester City,12,DEF,11,545,2,0,2,0,6,0,18,1,0,1,0
+MCI-13,Josko Gvardiol,Manchester City,13,DEF,37,3279,5,0,40,1182,58,22,111,11,0,2,0
+MCI-14,Kevin De Bruyne,Manchester City,14,MID,28,1704,4,7,57,448,17,5,8,4,0,2,0
+MCI-15,Kyle Walker,Manchester City,15,DEF,15,967,0,0,5,1495,17,19,11,0,0,3,0
+MCI-16,Manuel Akanji,Manchester City,16,DEF,26,2014,0,0,15,897,19,27,62,5,0,3,0
+MCI-17,Mateo Kovacic,Manchester City,17,MID,31,2202,6,2,45,1236,69,28,21,4,0,5,1
+MCI-18,Matheus Nunes,Manchester City,18,MID,26,1673,1,0,9,223,35,2,0,7,0,4,0
+MCI-19,Nathan Aké,Manchester City,19,DEF,10,682,0,0,3,0,9,0,22,0,0,0,0
+MCI-20,Nico González,Manchester City,20,MID,11,763,1,0,9,0,16,0,21,3,0,3,0
+MCI-21,Nico O'Reilly,Manchester City,21,DEF,9,527,2,0,8,0,9,0,10,2,0,0,0
+MCI-22,Omar Marmoush,Manchester City,22,FWD,16,1182,7,0,49,788,13,11,3,3,0,0,0
+MCI-23,Oscar Bobb,Manchester City,23,MID,3,14,0,0,0,0,0,0,0,0,0,0,0
+MCI-24,Phil Foden,Manchester City,24,MID,28,1779,7,2,54,836,13,15,7,1,0,2,0
+MCI-25,Rico Lewis,Manchester City,25,DEF,28,1891,1,2,10,1068,30,40,40,3,0,3,1
+MCI-26,Rodri,Manchester City,26,MID,3,73,0,0,0,0,2,0,1,0,0,0,0
+MCI-27,Rúben Dias,Manchester City,27,DEF,27,2269,0,0,21,1904,17,60,70,11,0,4,0
+MCI-28,Savinho,Manchester City,28,FWD,29,1770,1,8,55,1209,23,21,9,3,0,3,0
+MCI-29,Stefan Ortega,Manchester City,29,GKP,13,1099,0,0,0,0,0,0,14,3,33,1,0
+MCI-30,Vitor Reis,Manchester City,30,DEF,1,1,0,0,0,0,0,0,1,0,0,0,0
+MCI-31,Wes Burns,Manchester City,31,MID,18,933,0,1,7,781,13,14,12,0,0,1,0
+MUN-01,Alejandro Garnacho,Manchester United,1,MID,36,2195,6,2,84,750,30,13,10,3,0,3,0
+MUN-02,Altay Bayindir,Manchester United,2,GKP,4,360,0,0,0,0,0,0,14,1,8,0,0
+MUN-03,Amad Diallo,Manchester United,3,MID,26,1901,8,6,47,799,38,26,16,5,0,5,0
+MUN-04,André Onana,Manchester United,4,GKP,34,3060,0,0,0,0,2,0,24,9,90,0,0
+MUN-05,Antony,Manchester United,5,DEF,8,135,0,0,6,0,6,0,0,0,0,0,0
+MUN-06,Ayden Heaven,Manchester United,6,DEF,4,171,0,0,2,0,4,0,8,0,0,1,0
+MUN-07,Bruno Fernandes,Manchester United,7,MID,36,3024,8,10,96,1758,84,29,30,9,0,3,2
+MUN-08,Casemiro,Manchester United,8,MID,24,1497,1,0,32,833,83,19,48,3,0,5,0
+MUN-09,Chido Obi,Manchester United,9,FWD,7,160,0,0,5,0,2,0,1,0,0,1,0
+MUN-10,Christian Eriksen,Manchester United,10,MID,23,1059,1,2,15,1394,19,49,8,1,0,4,0
+MUN-11,Diogo Dalot,Manchester United,11,DEF,33,2813,0,3,25,299,68,8,64,8,0,5,0
+MUN-12,Harry Amass,Manchester United,12,DEF,5,346,0,0,3,0,6,0,9,0,0,0,0
+MUN-13,Harry Maguire,Manchester United,13,DEF,27,1757,1,0,15,399,30,7,77,2,0,7,0
+MUN-14,Jonny Evans,Manchester United,14,DEF,7,314,0,0,2,0,8,0,15,1,0,1,0
+MUN-15,Joshua Zirkzee,Manchester United,15,FWD,32,1392,3,0,28,354,14,1,8,2,0,2,0
+MUN-16,Kobbie Mainoo,Manchester United,16,MID,25,1656,0,0,15,1244,46,40,12,2,0,5,0
+MUN-17,Leny Yoro,Manchester United,17,DEF,21,1162,0,0,5,352,0,3,43,1,0,5,0
+MUN-18,Lisandro Martínez,Manchester United,18,DEF,20,1754,2,1,17,688,40,24,54,5,0,7,0
+MUN-19,Luke Shaw,Manchester United,19,DEF,7,348,0,0,1,0,4,0,7,0,0,1,0
+MUN-20,Manuel Ugarte,Manchester United,20,MID,29,1789,1,2,19,1633,77,28,15,1,0,11,0
+MUN-21,Mason Mount,Manchester United,21,MID,17,621,1,0,20,0,15,0,4,0,0,3,0
+MUN-22,Matthijs de Ligt,Manchester United,22,DEF,29,2128,2,0,18,764,30,23,91,3,0,3,0
+MUN-23,Noussair Mazraoui,Manchester United,23,DEF,37,2848,0,1,13,1027,115,33,83,4,0,3,0
+MUN-24,Patrick Dorgu,Manchester United,24,DEF,12,842,0,0,10,0,31,0,19,2,0,3,1
+MUN-25,Rasmus Højlund,Manchester United,25,FWD,32,2013,4,0,32,1377,3,26,6,0,0,2,0
+MUN-26,Scott McTominay,Manchester United,26,MID,2,17,0,0,1,0,0,0,1,0,0,0,0
+MUN-27,Toby Collyer,Manchester United,27,MID,6,175,0,0,1,0,12,0,3,0,0,0,0
+MUN-28,Tyler Fredricson,Manchester United,28,DEF,2,166,0,0,0,0,5,0,11,0,0,0,0
+MUN-29,Tyrell Malacia,Manchester United,29,DEF,3,99,0,0,0,0,2,0,1,0,0,1,0
+MUN-30,Victor Lindelöf,Manchester United,30,DEF,16,697,0,0,0,0,7,0,36,2,0,1,0
+NEW-01,Alexander Isak,Newcastle United,1,FWD,34,2769,23,0,99,1424,12,22,17,3,0,1,0
+NEW-02,Anthony Gordon,Newcastle United,2,MID,34,2444,6,5,59,997,32,11,5,2,0,2,0
+NEW-03,Bruno Guimarães,Newcastle United,3,MID,38,3282,5,0,45,1092,83,14,40,5,0,7,0
+NEW-04,Callum Wilson,Newcastle United,4,FWD,18,357,0,0,6,0,2,0,1,0,0,1,0
+NEW-05,Dan Burn,Newcastle United,5,DEF,37,3330,1,1,23,495,39,11,194,13,0,11,0
+NEW-06,Emil Krafth,Newcastle United,6,DEF,12,334,0,0,1,0,4,0,16,0,0,2,0
+NEW-07,Fabian Schär,Newcastle United,7,DEF,34,2937,4,0,40,515,36,12,133,10,0,9,1
+NEW-08,Harvey Barnes,Newcastle United,8,MID,33,1755,9,4,63,616,16,15,11,3,0,0,0
+NEW-09,Jacob Murphy,Newcastle United,9,MID,35,2379,8,12,43,569,0,8,29,2,0,4,0
+NEW-10,Joe Willock,Newcastle United,10,MID,32,1074,0,2,18,405,30,6,5,0,0,4,0
+NEW-11,Joelinton,Newcastle United,11,MID,29,2404,4,3,45,1574,57,25,46,7,0,10,0
+NEW-12,Kieran Trippier,Newcastle United,12,DEF,25,1308,0,3,4,818,38,19,42,2,0,1,0
+NEW-13,Lewis Hall,Newcastle United,13,DEF,27,2192,0,4,11,348,58,2,51,7,0,3,0
+NEW-14,Lewis Miley,Newcastle United,14,MID,14,304,1,0,3,0,14,0,5,0,0,0,0
+NEW-15,Martin Dúbravka,Newcastle United,15,GKP,10,900,0,0,0,0,0,0,5,5,29,0,0
+NEW-16,Matt Targett,Newcastle United,16,DEF,2,20,0,0,0,0,0,0,0,0,0,0,0
+NEW-17,Miguel Almirón,Newcastle United,17,MID,9,151,0,0,6,0,3,0,0,0,0,0,0
+NEW-18,Nick Pope,Newcastle United,18,GKP,28,2520,0,0,0,0,0,0,53,8,88,2,0
+NEW-19,Sandro Tonali,Newcastle United,19,MID,36,2631,4,2,35,837,51,15,0,10,0,5,0
+NEW-20,Sean Longstaff,Newcastle United,20,MID,25,786,0,0,6,0,27,0,8,2,0,2,0
+NEW-21,Sven Botman,Newcastle United,21,DEF,8,414,0,0,5,0,12,0,25,1,0,1,0
+NEW-22,Tino Livramento,Newcastle United,22,DEF,37,2842,0,1,6,949,54,20,94,7,0,1,0
+NEW-23,William Osula,Newcastle United,23,FWD,14,124,1,0,4,0,2,0,1,0,0,0,0
+NFO-01,Álex Moreno,Nottingham Forest,1,DEF,15,959,0,1,6,658,25,3,38,1,0,2,0
+NFO-02,Anthony Elanga,Nottingham Forest,2,MID,38,2507,6,11,44,809,19,7,20,3,0,1,0
+NFO-03,Callum Hudson-Odoi,Nottingham Forest,3,MID,31,2201,5,2,37,2137,22,20,12,3,0,2,0
+NFO-04,Chris Wood,Nottingham Forest,4,FWD,36,2976,20,3,68,657,6,7,28,1,0,1,0
+NFO-05,Danilo,Nottingham Forest,5,MID,8,275,0,0,0,0,8,0,2,0,0,0,0
+NFO-06,Elliot Anderson,Nottingham Forest,6,MID,37,2742,2,6,40,868,92,21,68,2,0,10,0
+NFO-07,Eric da Silva Moreira,Nottingham Forest,7,MID,2,28,0,0,0,0,2,0,0,0,0,0,0
+NFO-08,Harry Toffolo,Nottingham Forest,8,DEF,4,135,0,0,1,0,5,0,10,0,0,1,0
+NFO-09,Ibrahim Sangaré,Nottingham Forest,9,MID,13,590,0,0,1,0,0,0,13,0,0,3,0
+NFO-10,Jota Silva,Nottingham Forest,10,FWD,31,840,3,1,23,0,0,0,16,0,0,5,0
+NFO-11,Matz Sels,Nottingham Forest,11,GKP,38,3420,0,0,0,0,1,0,54,13,120,4,0
+NFO-12,Morato,Nottingham Forest,12,DEF,26,893,0,0,2,0,22,0,75,3,0,5,0
+NFO-13,Morgan Gibbs-White,Nottingham Forest,13,MID,34,2822,7,8,61,864,43,6,0,3,0,9,1
+NFO-14,Murillo,Nottingham Forest,14,DEF,36,3191,2,0,25,667,53,7,242,11,0,6,0
+NFO-15,Nathan Wood,Nottingham Forest,15,DEF,11,772,0,0,2,0,14,0,38,1,0,2,0
+NFO-16,Neco Williams,Nottingham Forest,16,DEF,35,2590,1,3,37,390,90,3,120,7,0,7,0
+NFO-17,Nicolás Domínguez,Nottingham Forest,17,MID,34,1970,0,1,21,1026,86,27,52,3,0,9,0
+NFO-18,Nikola Milenkovic,Nottingham Forest,18,DEF,37,3330,5,2,29,1589,51,34,208,13,0,4,0
+NFO-19,Ola Aina,Nottingham Forest,19,DEF,35,3003,2,1,11,495,55,11,106,11,0,5,0
+NFO-20,Ramón Sosa,Nottingham Forest,20,FWD,19,281,1,0,11,0,5,0,4,0,0,1,0
+NFO-21,Ryan Yates,Nottingham Forest,21,MID,35,1904,2,0,33,1423,42,29,60,6,0,10,0
+NFO-22,Taiwo Awoniyi,Nottingham Forest,22,FWD,26,400,1,0,10,0,6,0,7,0,0,0,0
+NFO-23,Willy-Arnaud Boly,Nottingham Forest,23,DEF,6,146,0,0,1,0,6,0,12,0,0,1,0
+SOU-01,Aaron Ramsdale,Southampton,1,GKP,30,2700,0,0,0,0,0,0,28,3,125,2,0
+SOU-02,Adam Lallana,Southampton,2,MID,14,356,0,2,3,0,8,0,5,0,0,4,0
+SOU-03,Albert Grønbæk,Southampton,3,FWD,4,143,0,0,2,0,4,0,1,0,0,0,0
+SOU-04,Alex McCarthy,Southampton,4,GKP,5,450,0,0,0,0,0,0,3,0,24,0,0
+SOU-05,Armel Bella-Kotchap,Southampton,5,DEF,4,329,0,0,1,0,7,0,21,0,0,0,0
+SOU-06,Ben Brereton,Southampton,6,FWD,10,448,0,0,11,0,3,0,4,0,0,1,0
+SOU-07,Cameron Archer,Southampton,7,FWD,35,1432,2,0,29,770,13,14,9,0,0,0,0
+SOU-08,Charlie Taylor,Southampton,8,DEF,8,353,0,0,0,0,7,0,0,0,0,1,0
+SOU-09,Chiedozie Ogbene,Southampton,9,FWD,5,240,0,0,0,0,7,0,3,0,0,0,0
+SOU-10,Flynn Downes,Southampton,10,MID,27,2154,1,0,10,1628,49,16,50,3,0,12,0
+SOU-11,Jack Stephens,Southampton,11,DEF,19,1394,1,0,4,1095,34,21,49,1,0,2,2
+SOU-12,James Bree,Southampton,12,DEF,17,1073,0,1,4,698,19,23,27,1,0,0,0
+SOU-13,Jan Bednarek,Southampton,13,DEF,30,2535,2,0,5,2265,36,24,189,3,0,7,0
+SOU-14,Jay Robinson,Southampton,14,MID,4,135,0,0,1,0,4,0,1,0,0,0,0
+SOU-15,Joachim Kayi-Sanda,Southampton,15,DEF,2,12,0,0,0,0,0,0,0,0,0,0,0
+SOU-16,Joe Aribo,Southampton,16,MID,32,2018,3,0,17,483,47,12,28,0,0,1,0
+SOU-17,Joe Lumley,Southampton,17,GKP,3,270,0,0,0,0,0,0,5,0,13,0,0
+SOU-18,Kamaldeen Sulemana,Southampton,18,MID,26,1406,1,0,29,890,22,14,7,0,0,2,0
+SOU-19,Kyle Walker-Peters,Southampton,19,DEF,33,2922,0,2,20,853,44,9,75,2,0,5,0
+SOU-20,Lesley Ugochukwu,Southampton,20,MID,26,1664,1,0,10,2595,50,33,23,0,0,7,0
+SOU-21,Mason Holgate,Southampton,21,DEF,1,5,0,0,0,0,0,0,0,0,0,0,0
+SOU-22,Mateus Fernandes,Southampton,22,MID,36,2919,2,4,42,949,89,17,0,1,0,8,0
+SOU-23,Paul Onuachu,Southampton,23,FWD,25,1044,4,0,34,731,7,9,16,0,0,4,0
+SOU-24,Ronnie Edwards,Southampton,24,DEF,1,12,0,0,0,0,0,0,0,0,0,0,0
+SOU-25,Ross Stewart,Southampton,25,FWD,12,385,1,0,9,0,6,0,6,0,0,1,0
+SOU-26,Ryan Fraser,Southampton,26,MID,8,306,0,0,1,0,6,0,8,0,0,0,1
+SOU-27,Ryan Manning,Southampton,27,DEF,24,1468,0,1,8,2309,0,20,40,0,0,2,0
+SOU-28,Sam Amo-Ameyaw,Southampton,28,MID,2,26,0,0,1,0,1,0,0,0,0,1,0
+SOU-29,Samuel Edozie,Southampton,29,MID,2,64,0,0,0,0,3,0,0,0,0,1,0
+SOU-30,Taylor Harwood-Bellis,Southampton,30,DEF,34,2828,1,0,20,1840,0,35,140,3,0,9,0
+SOU-31,Tyler Dibling,Southampton,31,FWD,33,1874,2,0,28,1025,34,19,16,0,0,6,0
+SOU-32,Welington,Southampton,32,DEF,10,480,0,0,3,0,21,0,33,0,0,1,0
+SOU-33,Will Smallbone,Southampton,33,MID,18,682,1,0,7,0,20,0,14,0,0,1,0
+SOU-34,Yukinari Sugawara,Southampton,34,DEF,30,1555,1,0,14,846,31,18,46,0,0,4,0
+TOT-01,Alfie Dorrington,Tottenham Hotspur,1,DEF,1,13,0,0,0,0,0,0,0,0,0,0,0
+TOT-02,Antonín Kinsky,Tottenham Hotspur,2,GKP,6,540,0,0,0,0,3,0,15,1,24,0,0
+TOT-03,Archie Gray,Tottenham Hotspur,3,MID,28,1743,0,0,1,737,16,25,47,2,0,1,0
+TOT-04,Ben Davies,Tottenham Hotspur,4,DEF,17,1330,0,0,5,320,17,13,79,3,0,5,0
+TOT-05,Brandon Austin,Tottenham Hotspur,5,GKP,1,90,0,0,0,0,0,0,1,0,2,0,0
+TOT-06,Brennan Johnson,Tottenham Hotspur,6,MID,33,2179,0,3,54,2020,39,26,10,1,0,5,0
+TOT-07,Cristian Romero,Tottenham Hotspur,7,DEF,18,1420,1,0,16,1059,35,7,52,2,0,3,0
+TOT-08,Dane Scarlett,Tottenham Hotspur,8,FWD,3,31,0,0,1,0,1,0,1,0,0,0,0
+TOT-09,Dejan Kulusevski,Tottenham Hotspur,9,MID,32,2391,7,4,47,953,45,22,9,5,0,3,0
+TOT-10,Destiny Udogie,Tottenham Hotspur,10,DEF,25,1931,0,0,5,1373,75,37,28,0,0,2,0
+TOT-11,Djed Spence,Tottenham Hotspur,11,DEF,25,1790,1,2,10,282,47,7,56,2,0,2,1
+TOT-12,Dominic Solanke,Tottenham Hotspur,12,FWD,27,2206,9,3,60,1243,18,9,23,2,0,0,0
+TOT-13,Fraser Forster,Tottenham Hotspur,13,GKP,7,630,0,0,0,0,0,0,7,1,29,0,0
+TOT-14,Guglielmo Vicario,Tottenham Hotspur,14,GKP,24,2160,0,0,0,0,0,0,33,4,68,1,0
+TOT-15,James Maddison,Tottenham Hotspur,15,MID,31,1816,9,7,39,1277,31,41,17,0,0,6,0
+TOT-16,Kevin Danso,Tottenham Hotspur,16,DEF,10,843,0,0,7,0,7,0,70,0,0,0,0
+TOT-17,Lucas Bergvall,Tottenham Hotspur,17,MID,27,1206,0,1,12,980,39,25,21,1,0,3,0
+TOT-18,Mathys Tel,Tottenham Hotspur,18,FWD,13,913,2,0,23,647,16,17,8,1,0,2,0
+TOT-19,Micky van de Ven,Tottenham Hotspur,19,DEF,13,1018,0,2,6,558,10,15,38,1,0,4,0
+TOT-20,Mikey Moore,Tottenham Hotspur,20,FWD,10,361,0,1,3,0,2,0,5,0,0,0,0
+TOT-21,Pape Sarr,Tottenham Hotspur,21,MID,36,1913,3,0,34,1359,49,10,24,1,0,6,0
+TOT-22,Pedro Porro,Tottenham Hotspur,22,DEF,33,2608,2,0,39,1308,66,37,73,5,0,5,0
+TOT-23,Radu Dragusin,Tottenham Hotspur,23,DEF,16,1251,0,0,5,325,10,2,46,2,0,1,0
+TOT-24,Richarlison,Tottenham Hotspur,24,FWD,15,500,4,1,17,0,5,0,8,0,0,2,0
+TOT-25,Rodrigo Bentancur,Tottenham Hotspur,25,MID,26,1653,2,0,22,140,40,5,37,2,0,9,0
+TOT-26,Sergio Reguilón,Tottenham Hotspur,26,DEF,4,195,0,0,2,0,4,0,6,0,0,2,0
+TOT-27,Son Heung-Min,Tottenham Hotspur,27,MID,30,2116,7,9,57,528,17,11,16,2,0,1,0
+TOT-28,Timo Werner,Tottenham Hotspur,28,MID,18,508,0,3,8,0,6,0,6,0,0,0,0
+TOT-29,Will Lankshear,Tottenham Hotspur,29,FWD,3,10,0,0,0,0,0,0,0,0,0,0,0
+TOT-30,Wilson Odobert,Tottenham Hotspur,30,FWD,16,849,1,0,13,0,14,0,5,0,0,0,0
+TOT-31,Yves Bissouma,Tottenham Hotspur,31,MID,28,1405,2,0,11,320,49,15,35,1,0,7,0
+WHU-01,Aaron Cresswell,West Ham United,1,DEF,18,823,0,0,5,0,11,0,36,3,0,3,0
+WHU-02,Aaron Wan-Bissaka,West Ham United,2,DEF,36,3154,2,5,16,1503,70,66,111,5,0,1,0
+WHU-03,Alphonse Areola,West Ham United,3,GKP,26,2259,0,0,0,0,2,0,25,4,82,0,0
+WHU-04,Andy Irving,West Ham United,4,MID,10,162,0,0,4,0,7,0,5,0,0,2,0
+WHU-05,Carlos Soler,West Ham United,5,MID,31,1404,1,0,25,960,16,14,19,0,0,6,0
+WHU-06,Crysencio Summerville,West Ham United,6,FWD,19,780,1,0,14,0,13,0,6,0,0,2,0
+WHU-07,Danny Ings,West Ham United,7,FWD,15,270,1,2,14,0,4,0,4,0,0,0,0
+WHU-08,Edson Álvarez,West Ham United,8,MID,28,1781,0,1,12,1289,50,31,41,0,0,7,1
+WHU-09,Emerson,West Ham United,9,GKP,31,2126,2,0,16,1001,60,11,56,1,0,5,0
+WHU-10,Evan Ferguson,West Ham United,10,FWD,21,387,1,0,12,0,7,0,5,0,0,0,0
+WHU-11,Guido Rodríguez,West Ham United,11,MID,23,1155,0,0,8,1118,36,40,0,1,0,6,0
+WHU-12,James Ward-Prowse,West Ham United,12,MID,24,1440,1,2,15,371,24,5,19,4,0,2,1
+WHU-13,Jarrod Bowen,West Ham United,13,MID,34,2979,0,8,87,1071,41,26,21,5,0,1,0
+WHU-14,Jean-Clair Todibo,West Ham United,14,DEF,27,1831,0,0,5,420,47,2,82,1,0,3,0
+WHU-15,Kaelan Casey,West Ham United,15,DEF,1,1,0,0,0,0,0,0,1,0,0,0,0
+WHU-16,Konstantinos Mavropanos,West Ham United,16,DEF,33,2037,0,0,18,558,35,12,123,2,0,4,1
+WHU-17,Lewis Orford,West Ham United,17,MID,2,47,0,0,1,0,0,0,0,0,0,0,0
+WHU-18,Lucas Paquetá,West Ham United,18,MID,33,2384,4,0,41,826,66,7,34,3,0,10,0
+WHU-19,Luis Guilherme,West Ham United,19,MID,12,139,0,0,4,0,1,0,1,0,0,0,0
+WHU-20,Lukasz Fabianski,West Ham United,20,GKP,14,1161,0,0,0,0,0,0,14,2,50,2,0
+WHU-21,Maximilian Kilman,West Ham United,21,DEF,38,3349,0,1,13,372,39,16,210,6,0,5,0
+WHU-22,Maxwel Cornet,West Ham United,22,MID,2,71,0,0,1,0,5,0,2,0,0,1,0
+WHU-23,Michail Antonio,West Ham United,23,FWD,14,844,1,1,19,0,2,0,2,0,0,1,0
+WHU-24,Mohammed Kudus,West Ham United,24,MID,32,2601,5,3,75,2153,38,49,8,2,0,2,1
+WHU-25,Niclas Füllkrug,West Ham United,25,FWD,18,788,3,2,16,0,4,0,16,0,0,2,0
+WHU-26,Ollie Scarles,West Ham United,26,DEF,15,662,0,0,3,0,21,0,20,1,0,1,0
+WHU-27,Tomás Soucek,West Ham United,27,MID,35,2570,9,0,55,1177,46,11,84,5,0,8,0
+WHU-28,Vladimír Coufal,West Ham United,28,DEF,22,1061,0,0,7,199,22,10,36,0,0,5,0
+WOL-01,Alfie Pond,Wolverhampton Wanderers,1,DEF,1,1,0,0,0,0,0,0,0,0,0,0,0
+WOL-02,André,Wolverhampton Wanderers,2,MID,33,2484,0,0,10,1338,91,37,29,5,0,7,0
+WOL-03,Boubacar Traoré,Wolverhampton Wanderers,3,MID,1,1,0,0,0,0,2,0,0,0,0,0,0
+WOL-04,Carlos Forbs,Wolverhampton Wanderers,4,MID,10,232,0,0,2,0,8,0,2,0,0,2,0
+WOL-05,Chiquinho,Wolverhampton Wanderers,5,MID,1,6,0,0,0,0,0,0,0,0,0,0,0
+WOL-06,Craig Dawson,Wolverhampton Wanderers,6,DEF,15,969,0,0,5,1211,15,21,51,1,0,2,0
+WOL-07,Dan Bentley,Wolverhampton Wanderers,7,GKP,2,180,0,0,0,0,0,0,3,1,8,0,0
+WOL-08,Daniel Podence,Wolverhampton Wanderers,8,MID,2,46,0,0,1,0,0,0,0,0,0,0,0
+WOL-09,Emmanuel Agbadou,Wolverhampton Wanderers,9,DEF,16,1411,1,0,7,1778,30,13,89,4,0,3,0
+WOL-10,Gonçalo Guedes,Wolverhampton Wanderers,10,MID,29,987,2,4,27,563,16,13,3,0,0,1,0
+WOL-11,Hwang Hee-Chan,Wolverhampton Wanderers,11,MID,21,650,2,0,5,0,6,0,10,0,0,0,0
+WOL-12,Jean-Ricner Bellegarde,Wolverhampton Wanderers,12,MID,35,1681,2,7,22,1055,39,42,17,0,0,3,0
+WOL-13,João Gomes,Wolverhampton Wanderers,13,DEF,36,2987,3,0,35,1010,116,23,32,4,0,9,1
+WOL-14,Jørgen Strand Larsen,Wolverhampton Wanderers,14,FWD,35,2599,0,0,54,680,10,14,29,1,0,4,0
+WOL-15,José Sá,Wolverhampton Wanderers,15,GKP,29,2609,0,0,0,0,2,0,25,7,71,2,0
+WOL-16,Mario Lemina,Wolverhampton Wanderers,16,MID,17,1363,1,3,18,201,51,6,49,1,0,4,0
+WOL-17,Marshall Munetsi,Wolverhampton Wanderers,17,MID,14,1079,2,1,22,1389,24,6,17,4,0,0,0
+WOL-18,Mateus Mané,Wolverhampton Wanderers,18,MID,1,1,0,0,0,0,0,0,0,0,0,0,0
+WOL-19,Matheus Cunha,Wolverhampton Wanderers,19,MID,33,2600,15,6,110,1079,38,15,19,3,0,4,0
+WOL-20,Matt Doherty,Wolverhampton Wanderers,20,DEF,30,2113,2,1,10,360,38,13,95,5,0,6,0
+WOL-21,Nasser Djiga,Wolverhampton Wanderers,21,DEF,5,65,0,0,0,0,0,0,4,0,0,0,0
+WOL-22,Nélson Semedo,Wolverhampton Wanderers,22,DEF,34,2891,0,4,18,927,62,29,84,4,0,8,0
+WOL-23,Pablo Sarabia,Wolverhampton Wanderers,23,MID,23,805,3,0,17,0,16,0,7,0,0,3,0
+WOL-24,Pedro Lima,Wolverhampton Wanderers,24,DEF,3,70,0,0,1,0,1,0,4,0,0,0,0
+WOL-25,Rayan Aït-Nouri,Wolverhampton Wanderers,25,DEF,37,3127,4,7,36,743,89,13,66,0,0,5,1
+WOL-26,Rodrigo Gomes,Wolverhampton Wanderers,26,MID,25,797,2,0,7,0,23,0,16,0,0,0,0
+WOL-27,Sam Johnstone,Wolverhampton Wanderers,27,GKP,7,630,0,0,0,0,0,0,9,0,23,0,0
+WOL-28,Santiago Bueno,Wolverhampton Wanderers,28,DEF,29,1682,0,0,6,1195,41,28,70,4,0,2,0
+WOL-29,Tom King,Wolverhampton Wanderers,29,GKP,1,1,0,0,0,0,0,0,0,0,0,0,0
+WOL-30,Tommy Doyle,Wolverhampton Wanderers,30,MID,24,475,0,1,9,0,11,0,11,0,0,1,0
+WOL-31,Toti Gomes,Wolverhampton Wanderers,31,DEF,31,2615,0,0,7,1616,61,31,147,8,0,7,0
+WOL-32,Yerson Mosquera,Wolverhampton Wanderers,32,DEF,5,442,0,0,2,0,11,0,14,0,0,2,0

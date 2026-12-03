@@ -1,7 +1,9 @@
+# validation.py - Beginner-friendly input validation helpers
+
 from models import MAX_JERSEY, TOTAL_MATCHDAYS, MAX_PER_MATCHDAY
 
 
-
+# Check that a text input is not blank
 def validate_not_empty(text, field_name):
     text = text.strip()
     if text == "":
@@ -9,10 +11,11 @@ def validate_not_empty(text, field_name):
     return text
 
 
+# Validate a player's name (non-empty, max 40 chars, letters and basic punctuation only)
 def validate_name(text):
     name = validate_not_empty(text, "Name")
-    if len(name) > 30:
-        raise ValueError("Name cannot be longer than 30 characters")
+    if len(name) > 40:
+        raise ValueError("Name cannot be longer than 40 characters")
     has_letter = False
     for ch in name:
         if ch.isalpha():
@@ -24,7 +27,7 @@ def validate_name(text):
     return name
 
 
-
+# Validate that jersey number is an integer between 1 and 99
 def validate_jersey(text):
     text = str(text).strip()
     try:
@@ -36,7 +39,7 @@ def validate_jersey(text):
     return number
 
 
-
+# Validate that a dropdown choice is one of the allowed options
 def validate_choice(text, options, field_name):
     text = text.strip()
     if text not in options:
@@ -44,6 +47,7 @@ def validate_choice(text, options, field_name):
     return text
 
 
+# Prevent duplicate player IDs or duplicate (name, team) pairs
 def validate_no_duplicate(player_id, name, team, existing_ids, existing_keys):
     if player_id in existing_ids:
         raise ValueError(f"That jersey number is already used in this team (ID {player_id})")
@@ -51,6 +55,7 @@ def validate_no_duplicate(player_id, name, team, existing_ids, existing_keys):
         raise ValueError("This player already exists in this team")
 
 
+# Ensure a player ID exists before editing or deleting
 def validate_existing_player_id(player_id, existing_ids):
     player_id = player_id.strip()
     if player_id not in existing_ids:
@@ -58,11 +63,13 @@ def validate_existing_player_id(player_id, existing_ids):
     return player_id
 
 
+# Ensure a player does not exceed the 38-match season limit
 def validate_appearance_limit(appearances):
     if appearances >= TOTAL_MATCHDAYS:
         raise ValueError(f"This player already has {TOTAL_MATCHDAYS} appearances")
 
 
+# Validate a single match-day stat value against its allowed range
 def validate_stat(text, field_name):
     text = str(text).strip()
     try:
@@ -75,5 +82,3 @@ def validate_stat(text, field_name):
     if number > limit:
         raise ValueError(f"{field_name} cannot be more than {limit} in one match day")
     return number
-
-
