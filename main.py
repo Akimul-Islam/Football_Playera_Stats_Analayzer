@@ -1,4 +1,5 @@
 # main.py - Entry point that loads the 2024-25 and 2025-26 season CSVs and launches the Tkinter GUI
+
 import os
 import tkinter as tk
 from tkinter import ttk, messagebox
@@ -18,7 +19,7 @@ def main():
     pl_dataset_csv = os.path.join(data_dir, "pl_dataset.csv")
 
     manager = PlayerManager(data_dir, pl_dataset_csv)
-    load_message = manager.load_all()
+    manager.load_all()
 
     root = tk.Tk()
     root.title("Premier League Player Analyzer (2024-25 & 2025-26 | KNN & Charts)")
@@ -41,20 +42,14 @@ def main():
     for tab, title in zip(tabs, ("Players", "Match Day", "Leaderboard", "ML & Charts")):
         notebook.add(tab, text=title)
 
-    status_var = tk.StringVar(value=load_message)
-    status_bar = ttk.Label(root, textvariable=status_var, relief="sunken", anchor="w", padding=(6, 2))
-    status_bar.pack(side="bottom", fill="x")
-
     def save_now():
         if manager.save_all():
-            status_var.set("Saved both 2024-25 and 2025-26 season files.")
             messagebox.showinfo("Saved", "Saved successfully.")
         else:
             messagebox.showerror("Save failed", "Could not save the files.")
 
     def reload_now():
-        msg = manager.load_all()
-        status_var.set(msg)
+        manager.load_all()
         refresh_all()
 
     menu = tk.Menu(root)

@@ -1,4 +1,4 @@
-# gui_ml.py - ML & Charts tab: pick a player and visualize their K nearest performers using KNN
+# gui_ml.py - ML & Charts tab: KNN Nearest Performers + Scatter, Line, and Confusion Matrix Heatmap
 
 import tkinter as tk
 from tkinter import ttk
@@ -6,12 +6,12 @@ import numpy as np
 from matplotlib.figure import Figure
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 
-from models import SEASONS
+from models import POSITIONS, SEASONS
 import ml_model
 
 
 class MLChartsTab(ttk.Frame):
-    """GUI tab for finding a player's K nearest performers via KNN and visualizing them with 3 charts."""
+    """GUI tab for KNN nearest performers and 3 ML visualizations (Scatter, Line, Confusion Matrix Heatmap)."""
 
     # Initialize variables and build the two-column layout
     def __init__(self, parent, manager, on_change):
@@ -23,8 +23,9 @@ class MLChartsTab(ttk.Frame):
         self.player_var = tk.StringVar()
         self.k_var = tk.StringVar(value="5")
         self.chart_var = tk.StringVar(value="Scatter Plot: KNN Neighborhood Map")
-        self.summary_var = tk.StringVar(value="Select a season and player to find K nearest performers.")
-        self.last_result = None
+        self.summary_var = tk.StringVar(value="Select a season and player to view KNN results.")
+        self.last_neighbor_result = None
+        self.last_eval_result = None
 
         self.build_ui()
 
@@ -37,7 +38,6 @@ class MLChartsTab(ttk.Frame):
         ctrl_frame = ttk.LabelFrame(left_frame, text="KNN Nearest Performers", padding=8)
         ctrl_frame.pack(fill="x", pady=(0, 10))
 
-        # Season selector
         row0 = ttk.Frame(ctrl_frame)
         row0.pack(fill="x", pady=3)
         ttk.Label(row0, text="Season:", width=11).pack(side="left")
@@ -47,7 +47,6 @@ class MLChartsTab(ttk.Frame):
         season_combo.pack(side="left", padx=4)
         season_combo.bind("<<ComboboxSelected>>", lambda e: self.refresh())
 
-        # Player selector
         row1 = ttk.Frame(ctrl_frame)
         row1.pack(fill="x", pady=3)
         ttk.Label(row1, text="Player:", width=11).pack(side="left")
@@ -57,16 +56,15 @@ class MLChartsTab(ttk.Frame):
         self.player_combo.pack(side="left", padx=4)
         self.player_combo.bind("<<ComboboxSelected>>", lambda e: self.run_knn())
 
-        # K neighbors selector + button
         row2 = ttk.Frame(ctrl_frame)
         row2.pack(fill="x", pady=3)
         ttk.Label(row2, text="Neighbors (k):", width=11).pack(side="left")
         k_combo = ttk.Combobox(
-            row2, textvariable=self.k_var, values=("3", "5", "7", "9"), state="readonly", width=6
+            row2, textvariable=self.k_var, values=("1", "3", "5", "7", "9", "11", "13"), state="readonly", width=6
         )
         k_combo.pack(side="left", padx=4)
         k_combo.bind("<<ComboboxSelected>>", lambda e: self.run_knn())
-        ttk.Button(row2, text="Find Nearest", command=self.run_knn).pack(side="left", padx=8)
+        ttk.Button(row2, text="Run KNN", command=self.run_knn).pack(side="left", padx=8)
 
         ttk.Label(
             ctrl_frame,
@@ -94,7 +92,7 @@ class MLChartsTab(ttk.Frame):
         self.tree.column("sim", width=58, anchor="center")
         self.tree.pack(fill="both", expand=True)
 
-        # --- Right panel: 3 Matplotlib Visualizations ---
+        # --- Right panel: 3 ML Visualizations (Scatter, Line, Confusion Matrix Heatmap) ---
         right_frame = ttk.LabelFrame(self, text="KNN Result Visualizations (Matplotlib)", padding=8)
         right_frame.pack(side="right", fill="both", expand=True)
 
@@ -103,11 +101,11 @@ class MLChartsTab(ttk.Frame):
         ttk.Label(chart_bar, text="Visualization:").pack(side="left", padx=(0, 4))
         chart_options = (
             "Scatter Plot: KNN Neighborhood Map",
-            "Bar Chart: KNN Similarity Match %",
-            "Grouped Bar Chart: Player vs K Neighbors Stats",
+            "Line Chart: KNN Accuracy vs K",
+            "Heatmap: KNN Confusion Matrix",
         )
         chart_combo = ttk.Combobox(
-            chart_bar, textvariable=self.chart_var, values=chart_options, state="readonly", width=42
+            chart_bar, textvariable=self.chart_var, values=chart_options, state="readonly", width=36
         )
         chart_combo.pack(side="left", padx=4)
         chart_combo.bind("<<ComboboxSelected>>", lambda e: self.draw_chart())
@@ -134,7 +132,7 @@ class MLChartsTab(ttk.Frame):
 
         self.run_knn()
 
-    # Run KNN to find the K nearest performers around the selected player
+    # Run KNN nearest performers and KNN evaluation for the selected season and k
     def run_knn(self):
         season = self.season_var.get()
         player_name = self.player_var.get()
@@ -142,30 +140,37 @@ class MLChartsTab(ttk.Frame):
 
         self.tree.delete(*self.tree.get_children())
 
+        df = self.manager.get_dataframe(season)
+        min_mins = self.manager.get_min_minutes(season)
+
+        self.last_eval_result = ml_model.evaluate_knn_classifier(df, k=k, min_minutes=min_mins)
+
         if not player_name:
-            self.last_result = {
+            self.last_neighbor_result = {
                 "error": (
                     f"No players with recorded minutes in season {season} yet.\n"
                     "Go to Match Day tab (select 2025-26) to add player stats first."
                 )
             }
-            self.summary_var.set(self.last_result["error"])
+            self.summary_var.set(self.last_neighbor_result["error"])
             self.draw_chart()
             return
 
-        df = self.manager.get_dataframe(season)
-        min_mins = self.manager.get_min_minutes(season)
         result = ml_model.find_k_nearest_performers(df, player_name, k=k, min_minutes=min_mins)
-        self.last_result = result
+        self.last_neighbor_result = result
 
         if result["error"]:
             self.summary_var.set(result["error"])
         else:
             t = result["target"]
+            acc_line = ""
+            if self.last_eval_result and not self.last_eval_result.get("error"):
+                acc_line = f"\nKNN Model Accuracy (k={k}): {self.last_eval_result['accuracy']}%"
+
             self.summary_var.set(
                 f"Season {season} | {t['name']} ({t['team']}, {t['position']})\n"
                 f"Apps: {t['appearances']} | Mins: {t['minutes']} | "
-                f"Goals/90: {t['goals_per90']} | Ast/90: {t['assists_per90']} | Tkl/90: {t['tackles_per90']}"
+                f"Goals/90: {t['goals_per90']} | Ast/90: {t['assists_per90']}{acc_line}"
             )
             for n in result["neighbors"]:
                 self.tree.insert(
@@ -176,37 +181,35 @@ class MLChartsTab(ttk.Frame):
 
         self.draw_chart()
 
-    # Draw whichever of the 3 KNN visualizations is selected
+    # Draw whichever of the 3 ML visualizations (Scatter, Line, Confusion Matrix Heatmap) is selected
     def draw_chart(self):
         self.figure.clear()
         ax = self.figure.add_subplot(111)
-
-        if not self.last_result or self.last_result.get("error"):
-            msg = self.last_result["error"] if self.last_result else "Select a player to view KNN charts."
-            ax.text(0.5, 0.5, msg, ha="center", va="center", wrap=True)
-            ax.axis("off")
-            self.canvas.draw()
-            return
-
         choice = self.chart_var.get()
+
         if choice == "Scatter Plot: KNN Neighborhood Map":
             self._plot_neighborhood_scatter(ax)
-        elif choice == "Bar Chart: KNN Similarity Match %":
-            self._plot_similarity_bar(ax)
-        elif choice == "Grouped Bar Chart: Player vs K Neighbors Stats":
-            self._plot_stat_comparison(ax)
+        elif choice == "Line Chart: KNN Accuracy vs K":
+            self._plot_accuracy_vs_k(ax)
+        elif choice == "Heatmap: KNN Confusion Matrix":
+            self._plot_confusion_matrix(ax)
 
         self.figure.tight_layout()
         self.canvas.draw()
 
     # Visualization 1: Scatter Plot showing the selected player connected to their K nearest neighbors
     def _plot_neighborhood_scatter(self, ax):
-        target = self.last_result["target"]
-        neighbors = self.last_result["neighbors"]
-        eligible = self.last_result["eligible_df"]
+        if not self.last_neighbor_result or self.last_neighbor_result.get("error"):
+            msg = self.last_neighbor_result["error"] if self.last_neighbor_result else "Select a player."
+            ax.text(0.5, 0.5, msg, ha="center", va="center", wrap=True)
+            ax.axis("off")
+            return
+
+        target = self.last_neighbor_result["target"]
+        neighbors = self.last_neighbor_result["neighbors"]
+        eligible = self.last_neighbor_result["eligible_df"]
         season = self.season_var.get()
 
-        # Use Goalkeeper axes when a GKP is selected, otherwise Shots/90 vs Tackles/90
         if target["position"] == "GKP":
             x_col, y_col = "saves_per90", "clean_sheets_per90"
             x_label, y_label = "Saves per 90 Minutes", "Clean Sheets per 90 Minutes"
@@ -214,13 +217,12 @@ class MLChartsTab(ttk.Frame):
             x_col, y_col = "shots_per90", "tackles_per90"
             x_label, y_label = "Shots per 90 Minutes", "Tackles per 90 Minutes"
 
-        # Plot all eligible players in light gray in the background
         ax.scatter(
             eligible[x_col], eligible[y_col],
             color="#cccccc", alpha=0.55, s=30, label="Other Players"
         )
 
-        # Draw dashed KNN connection lines from selected player to each of the K nearest neighbors
+        # Draw dashed KNN connection lines from selected player to each nearest neighbor
         for n in neighbors:
             ax.plot(
                 [target[x_col], n[x_col]],
@@ -228,7 +230,6 @@ class MLChartsTab(ttk.Frame):
                 color="#1f77b4", linestyle="--", linewidth=1.2, alpha=0.75
             )
 
-        # Highlight the K nearest neighbors in blue and label them
         ax.scatter(
             [n[x_col] for n in neighbors],
             [n[y_col] for n in neighbors],
@@ -244,7 +245,6 @@ class MLChartsTab(ttk.Frame):
                 color="#104e8b",
             )
 
-        # Highlight the selected player as a red star
         ax.scatter(
             [target[x_col]], [target[y_col]],
             color="#d62728", marker="*", s=240, zorder=5, label=f"Selected: {target['name']}"
@@ -265,67 +265,69 @@ class MLChartsTab(ttk.Frame):
         ax.legend(fontsize=8)
         ax.grid(True, linestyle="--", alpha=0.35)
 
-    # Visualization 2: Horizontal Bar Chart of Similarity Match % for the K nearest performers
-    def _plot_similarity_bar(self, ax):
-        target = self.last_result["target"]
-        neighbors = list(reversed(self.last_result["neighbors"]))
+    # Visualization 2: Line Chart of KNN Accuracy across K = 1, 3, 5, 7, 9, 11, 13
+    def _plot_accuracy_vs_k(self, ax):
         season = self.season_var.get()
+        df = self.manager.get_dataframe(season)
+        min_mins = self.manager.get_min_minutes(season)
 
-        labels = [f"{n['name']} ({n['position']})" for n in neighbors]
-        sims = [n["similarity"] for n in neighbors]
+        k_vals, acc_vals = ml_model.evaluate_knn_over_k(
+            df, k_values=(1, 3, 5, 7, 9, 11, 13), min_minutes=min_mins
+        )
+        if not k_vals:
+            ax.text(
+                0.5, 0.5,
+                f"Need at least 10 players with recorded minutes in {season}\nto plot KNN Accuracy vs K.",
+                ha="center", va="center", wrap=True
+            )
+            ax.axis("off")
+            return
 
-        bars = ax.barh(labels, sims, color="#2b7bba", height=0.55)
-        ax.set_xlim(0, 112)
-        ax.set_xlabel("KNN Similarity Match (%)")
-        ax.set_title(f"Top {len(neighbors)} Nearest Performers to {target['name']} ({season})")
-        ax.grid(axis="x", linestyle="--", alpha=0.4)
+        selected_k = int(self.k_var.get())
+        ax.plot(k_vals, acc_vals, marker="o", linewidth=2.2, color="#2b7bba", label="KNN Accuracy")
 
-        for bar, val in zip(bars, sims):
-            ax.text(val + 1.5, bar.get_y() + bar.get_height() / 2, f"{val}%", va="center", fontweight="bold")
+        if selected_k in k_vals:
+            idx = k_vals.index(selected_k)
+            ax.scatter([selected_k], [acc_vals[idx]], color="#d62728", s=110, zorder=5, label=f"Selected k={selected_k}")
 
-    # Visualization 3: Grouped Bar Chart comparing Selected Player vs Average of K Nearest Neighbors
-    def _plot_stat_comparison(self, ax):
-        target = self.last_result["target"]
-        avg_stats = self.last_result["avg_neighbor_stats"]
-        k = len(self.last_result["neighbors"])
-        season = self.season_var.get()
+        for k_val, acc in zip(k_vals, acc_vals):
+            ax.text(k_val, acc + 1.2, f"{acc}%", ha="center", va="bottom", fontsize=9)
 
-        if target["position"] == "GKP":
-            compare_fields = [
-                ("saves_per90", "Saves/90"),
-                ("clean_sheets_per90", "CS/90"),
-                ("clearances_per90", "Clr/90"),
-                ("tackles_per90", "Tkl/90"),
-            ]
-        else:
-            compare_fields = [
-                ("goals_per90", "Goals/90"),
-                ("assists_per90", "Ast/90"),
-                ("shots_per90", "Shots/90"),
-                ("tackles_per90", "Tackles/90"),
-                ("interceptions_per90", "Int/90"),
-            ]
-
-        labels = [lbl for _, lbl in compare_fields]
-        player_vals = [target[f] for f, _ in compare_fields]
-        neighbor_vals = [avg_stats[f] for f, _ in compare_fields]
-
-        x = np.arange(len(labels))
-        width = 0.36
-
-        bars1 = ax.bar(x - width / 2, player_vals, width, label=target["name"], color="#d62728")
-        bars2 = ax.bar(x + width / 2, neighbor_vals, width, label=f"Avg of {k} Nearest Neighbors", color="#1f77b4")
-
-        for bar in bars1:
-            h = bar.get_height()
-            ax.text(bar.get_x() + bar.get_width() / 2, h + 0.05, f"{h:.2f}", ha="center", va="bottom", fontsize=8)
-        for bar in bars2:
-            h = bar.get_height()
-            ax.text(bar.get_x() + bar.get_width() / 2, h + 0.05, f"{h:.2f}", ha="center", va="bottom", fontsize=8)
-
-        ax.set_xticks(x)
-        ax.set_xticklabels(labels)
-        ax.set_ylabel("Per-90 Minutes Average")
-        ax.set_title(f"Per-90 Stats: {target['name']} vs {k} Nearest Performers ({season})")
+        ax.set_xticks(k_vals)
+        ax.set_ylim(max(0, min(acc_vals) - 10), min(105, max(acc_vals) + 10))
+        ax.set_xlabel("Number of Neighbors (k)")
+        ax.set_ylabel("KNN Test Accuracy (%)")
+        ax.set_title(f"KNN Accuracy vs. Number of Neighbors ({season})")
         ax.legend()
-        ax.grid(axis="y", linestyle="--", alpha=0.4)
+        ax.grid(True, linestyle="--", alpha=0.4)
+
+    # Visualization 3: 4x4 Confusion Matrix Heatmap (Actual vs KNN-Predicted Position)
+    def _plot_confusion_matrix(self, ax):
+        if not self.last_eval_result or self.last_eval_result.get("error"):
+            msg = self.last_eval_result["error"] if self.last_eval_result else "Not enough data."
+            ax.text(0.5, 0.5, msg, ha="center", va="center", wrap=True)
+            ax.axis("off")
+            return
+
+        matrix = self.last_eval_result["matrix"]
+        acc = self.last_eval_result["accuracy"]
+        k = self.k_var.get()
+        season = self.season_var.get()
+
+        im = ax.imshow(matrix, cmap="Blues")
+        ax.set_xticks(np.arange(len(POSITIONS)))
+        ax.set_yticks(np.arange(len(POSITIONS)))
+        ax.set_xticklabels(POSITIONS)
+        ax.set_yticklabels(POSITIONS)
+        ax.set_xlabel("Predicted Position")
+        ax.set_ylabel("Actual Position")
+        ax.set_title(f"KNN Confusion Matrix Heatmap ({season} | k={k}, Accuracy={acc}%)")
+
+        max_val = matrix.max() if matrix.size > 0 else 1
+        for i in range(len(POSITIONS)):
+            for j in range(len(POSITIONS)):
+                val = matrix[i, j]
+                color = "white" if val > max_val * 0.5 else "black"
+                ax.text(j, i, str(val), ha="center", va="center", color=color, fontsize=11, fontweight="bold")
+
+        self.figure.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
