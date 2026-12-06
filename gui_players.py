@@ -1,14 +1,9 @@
-# gui_players.py - Players tab with Season selector for viewing, creating (2025-26), searching, and deleting players
-
 import tkinter as tk
 from tkinter import ttk, messagebox
 from models import POSITIONS, SEASONS
 
 
 class PlayersTab(ttk.Frame):
-    """GUI tab for managing player records across seasons."""
-
-    # Initialize variables and build the season bar, form, and player table
     def __init__(self, parent, manager, on_change):
         super().__init__(parent, padding=10)
         self.manager = manager
@@ -27,7 +22,6 @@ class PlayersTab(ttk.Frame):
         self.build_form()
         self.build_table()
 
-    # Build the Season selector, Create Player form, and search/filter bar
     def build_form(self):
         season_bar = ttk.Frame(self)
         season_bar.pack(fill="x", pady=(0, 8))
@@ -85,7 +79,6 @@ class PlayersTab(ttk.Frame):
         ttk.Button(search_frame, text="Search", command=self.on_search).pack(side="left", padx=4)
         ttk.Button(search_frame, text="Refresh", command=self.on_show_all).pack(side="left", padx=4)
 
-    # Build the Treeview table displaying all players for the selected season
     def build_table(self):
         table_frame = ttk.Frame(self)
         table_frame.pack(fill="both", expand=True)
@@ -106,18 +99,15 @@ class PlayersTab(ttk.Frame):
         self.tree.pack(side="left", fill="both", expand=True)
         scrollbar.pack(side="right", fill="y")
 
-    # Update season lock status note and refresh table when season changes
     def on_season_changed(self):
         self.search_var.set("")
         self.filter_var.set("All")
         self.refresh()
 
-    # Update the Generated ID box live as team or jersey changes
     def update_id_preview(self, *args):
         preview = self.manager.preview_player_id(self.team_var.get(), self.jersey_var.get())
         self.id_var.set(preview)
 
-    # Populate the table with a list of Player objects
     def fill_table(self, player_list):
         self.tree.delete(*self.tree.get_children())
         for player in player_list:
@@ -137,7 +127,6 @@ class PlayersTab(ttk.Frame):
                 ),
             )
 
-    # Reload players and update the season note for the currently selected season
     def refresh(self):
         season = self.season_var.get()
         if self.manager.is_season_locked(season):
@@ -151,7 +140,6 @@ class PlayersTab(ttk.Frame):
 
         self.fill_table(self.manager.get_all_players(season))
 
-    # Create a new player in the selected season (only allowed in 2025-26)
     def on_create(self):
         season = self.season_var.get()
         try:
@@ -168,7 +156,6 @@ class PlayersTab(ttk.Frame):
         except ValueError as error:
             messagebox.showerror("Invalid input", str(error))
 
-    # Delete the currently selected player from the selected season (allowed in both seasons)
     def on_delete(self):
         season = self.season_var.get()
         selected = self.tree.focus()
@@ -189,7 +176,6 @@ class PlayersTab(ttk.Frame):
         except ValueError as error:
             messagebox.showerror("Invalid input", str(error))
 
-    # Filter the table by search keyword and position within the selected season
     def on_search(self):
         season = self.season_var.get()
         results = self.manager.search_players(self.search_var.get(), self.filter_var.get(), season=season)
@@ -197,13 +183,11 @@ class PlayersTab(ttk.Frame):
         if len(results) == 0:
             messagebox.showinfo("Search", "No players found")
 
-    # Clear search filters and display all players in the selected season
     def on_show_all(self):
         self.search_var.set("")
         self.filter_var.set("All")
         self.refresh()
 
-    # Reset all Create Player form fields
     def clear_form(self):
         self.name_var.set("")
         self.team_var.set("")

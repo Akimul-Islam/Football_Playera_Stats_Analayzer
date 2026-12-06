@@ -1,5 +1,3 @@
-# main.py - Entry point that loads the 2024-25 and 2025-26 season CSVs and launches the Tkinter GUI
-
 import os
 import tkinter as tk
 from tkinter import ttk, messagebox
@@ -13,7 +11,6 @@ from gui_ml import MLChartsTab
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
-# Initialize the manager, create the main window with 4 tabs, and start Tkinter
 def main():
     data_dir = os.path.join(BASE_DIR, "data")
     pl_dataset_csv = os.path.join(data_dir, "pl_dataset.csv")

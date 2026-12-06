@@ -1,14 +1,9 @@
-# gui_leaderboard.py - Leaderboard tab showing season stats, Per-90 projections, scores, and ratings
-
 import tkinter as tk
 from tkinter import ttk
 from models import POSITIONS, SEASONS
 
 
 class LeaderboardTab(ttk.Frame):
-    """GUI tab displaying ranked players by season with all stats and Per-90 projected scores."""
-
-    # Initialize season and position filters and build the leaderboard table
     def __init__(self, parent, manager, on_change):
         super().__init__(parent, padding=10)
         self.manager = manager
@@ -19,7 +14,6 @@ class LeaderboardTab(ttk.Frame):
         self.note_var = tk.StringVar()
         self.build_ui()
 
-    # Build the season/position filter bar, scrollable Treeview table, and footer note
     def build_ui(self):
         top_frame = ttk.Frame(self)
         top_frame.pack(fill="x", pady=(0, 8))
@@ -89,7 +83,6 @@ class LeaderboardTab(ttk.Frame):
 
         ttk.Label(self, textvariable=self.note_var).pack(anchor="w")
 
-    # Reload the leaderboard rows for the currently selected season and position filter
     def refresh(self):
         season = self.season_var.get()
         position = self.position_var.get()
@@ -122,6 +115,5 @@ class LeaderboardTab(ttk.Frame):
                 ),
             )
 
-    # Refresh when the user clicks Show or changes the season/position dropdown
     def on_show(self, event=None):
         self.refresh()

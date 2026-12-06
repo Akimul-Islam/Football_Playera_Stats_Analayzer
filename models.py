@@ -1,11 +1,8 @@
-# models.py - Constants and Player data class for the Premier League Analyzer
-
 SEASONS = ("2024-25", "2025-26")
-LOCKED_SEASONS = ("2024-25",)           # Stats cannot be edited in 2024-25 (deleting is allowed)
+LOCKED_SEASONS = ("2024-25",)
 
 POSITIONS = ("GKP", "DEF", "MID", "FWD")
 
-# Core cumulative stats tracked for every player
 STAT_FIELDS = (
     "minutes",
     "goals",
@@ -24,11 +21,10 @@ STAT_FIELDS = (
 PLAYER_FIELDS = ("player_id", "name", "team", "jersey", "position", "appearances") + STAT_FIELDS
 
 TOTAL_MATCHDAYS = 38
-SEASON_MINUTES = TOTAL_MATCHDAYS * 90   # 3420 minutes in a full 38-match season
-MIN_MINUTES = 270                       # Minimum minutes for 2024-25 leaderboard and KNN
+SEASON_MINUTES = TOTAL_MATCHDAYS * 90
+MIN_MINUTES = 270
 MAX_JERSEY = 99
 
-# All 20 Premier League clubs and their 3-letter ID codes
 TEAM_CODES = {
     "Arsenal": "ARS",
     "Aston Villa": "AVL",
@@ -52,7 +48,6 @@ TEAM_CODES = {
     "Wolverhampton Wanderers": "WOL",
 }
 
-# Maximum realistic value allowed for a single match day entry
 MAX_PER_MATCHDAY = {
     "minutes": 120,
     "goals": 10,
@@ -68,7 +63,6 @@ MAX_PER_MATCHDAY = {
     "red_cards": 1,
 }
 
-# Position-specific stat weights used for weighted performance scoring
 WEIGHTS = {
     "FWD": {"goals": 5, "assists": 4, "shots": 0.5, "yellow_cards": -1, "red_cards": -3},
     "MID": {"goals": 4, "assists": 5, "passes": 0.05, "tackles": 2, "interceptions": 2, "yellow_cards": -1, "red_cards": -3},
@@ -78,9 +72,6 @@ WEIGHTS = {
 
 
 class Player:
-    """Stores one Premier League player and their cumulative season statistics."""
-
-    # Initialize a Player object with default 0 stats if none are provided
     def __init__(self, player_id, name, team, jersey, position, appearances=0, stats=None):
         self.player_id = player_id
         self.name = name
@@ -92,13 +83,11 @@ class Player:
             stats = {field: 0 for field in STAT_FIELDS}
         self.stats = stats
 
-    # Add one match day's stats to the player's season totals
     def add_matchday(self, new_stats):
         for field in STAT_FIELDS:
             self.stats[field] += new_stats[field]
         self.appearances += 1
 
-    # Convert the Player object to a flat dictionary for saving to CSV or Pandas
     def to_dict(self):
         data = {
             "player_id": self.player_id,
@@ -111,7 +100,6 @@ class Player:
         data.update(self.stats)
         return data
 
-    # Create a Player object from a dictionary row, validating required fields
     @staticmethod
     def from_dict(data):
         player_id = str(data["player_id"]).strip()

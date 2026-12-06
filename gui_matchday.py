@@ -1,20 +1,14 @@
-# gui_matchday.py - Match Day tab with Season selector (2024-25 locked, 2025-26 editable)
-
 import tkinter as tk
 from tkinter import ttk, messagebox
 from models import STAT_FIELDS, SEASONS
 
 
 class MatchDayTab(ttk.Frame):
-    """GUI tab for entering a player's stats for a single match day in an editable season."""
-
-    # Initialize season, player, and stat variables and build the UI
     def __init__(self, parent, manager, on_change):
         super().__init__(parent, padding=10)
         self.manager = manager
         self.on_change = on_change
 
-        # Default to 2025-26 so the user can enter match day stats immediately
         self.season_var = tk.StringVar(value="2025-26")
         self.season_note_var = tk.StringVar()
         self.player_var = tk.StringVar()
@@ -26,7 +20,6 @@ class MatchDayTab(ttk.Frame):
 
         self.build_ui()
 
-    # Build the season selector, player dropdown, 2-column stat entry grid, and action buttons
     def build_ui(self):
         top_frame = ttk.LabelFrame(self, text="Select Season & Player", padding=8)
         top_frame.pack(fill="x", pady=(0, 10))
@@ -56,7 +49,6 @@ class MatchDayTab(ttk.Frame):
         stats_frame = ttk.LabelFrame(self, text="Enter Match Day Stats (counts as 1 appearance)", padding=8)
         stats_frame.pack(fill="x", pady=(0, 10))
 
-        # Arrange the 12 stat fields neatly into 2 columns (6 rows each)
         for index, field in enumerate(STAT_FIELDS):
             row = index % 6
             col = (index // 6) * 2
@@ -72,7 +64,6 @@ class MatchDayTab(ttk.Frame):
         self.add_btn.pack(side="left", padx=4)
         ttk.Button(btn_frame, text="Reset Stats", command=self.clear_stats).pack(side="left", padx=4)
 
-    # Refresh the player dropdown and lock status for the chosen season
     def refresh(self):
         season = self.season_var.get()
         if self.manager.is_season_locked(season):
@@ -91,7 +82,6 @@ class MatchDayTab(ttk.Frame):
         else:
             self.on_player_selected()
 
-    # Display summary info for the selected player in the chosen season
     def on_player_selected(self, event=None):
         selected_text = self.player_var.get()
         if not selected_text:
@@ -105,7 +95,6 @@ class MatchDayTab(ttk.Frame):
                 f"Appearances: {player.appearances} | Minutes: {player.stats['minutes']}"
             )
 
-    # Validate and add the entered stats to the selected player in the chosen season
     def on_add(self):
         season = self.season_var.get()
         if self.manager.is_season_locked(season):
@@ -130,7 +119,6 @@ class MatchDayTab(ttk.Frame):
         except ValueError as error:
             messagebox.showerror("Invalid input", str(error))
 
-    # Reset minutes to 90 and all other stat boxes to 0
     def clear_stats(self):
         for field in STAT_FIELDS:
             self.stat_vars[field].set("90" if field == "minutes" else "0")

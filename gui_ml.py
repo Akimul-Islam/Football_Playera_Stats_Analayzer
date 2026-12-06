@@ -1,5 +1,3 @@
-# gui_ml.py - ML & Charts tab: KNN Nearest Performers + Scatter, Line, and Confusion Matrix Heatmap
-
 import tkinter as tk
 from tkinter import ttk
 import numpy as np
@@ -11,9 +9,6 @@ import ml_model
 
 
 class MLChartsTab(ttk.Frame):
-    """GUI tab for KNN nearest performers and 3 ML visualizations (Scatter, Line, Confusion Matrix Heatmap)."""
-
-    # Initialize variables and build the two-column layout
     def __init__(self, parent, manager, on_change):
         super().__init__(parent, padding=10)
         self.manager = manager
@@ -29,12 +24,10 @@ class MLChartsTab(ttk.Frame):
 
         self.build_ui()
 
-    # Build the left KNN controls/results table and right Matplotlib chart panel
     def build_ui(self):
         left_frame = ttk.Frame(self, width=380)
         left_frame.pack(side="left", fill="y", padx=(0, 10))
 
-        # --- Controls frame ---
         ctrl_frame = ttk.LabelFrame(left_frame, text="KNN Nearest Performers", padding=8)
         ctrl_frame.pack(fill="x", pady=(0, 10))
 
@@ -73,7 +66,6 @@ class MLChartsTab(ttk.Frame):
             wraplength=350,
         ).pack(anchor="w", pady=(6, 2))
 
-        # --- K Nearest Performers Table ---
         table_frame = ttk.LabelFrame(left_frame, text="K Nearest Performers Table", padding=8)
         table_frame.pack(fill="both", expand=True)
 
@@ -92,7 +84,6 @@ class MLChartsTab(ttk.Frame):
         self.tree.column("sim", width=58, anchor="center")
         self.tree.pack(fill="both", expand=True)
 
-        # --- Right panel: 3 ML Visualizations (Scatter, Line, Confusion Matrix Heatmap) ---
         right_frame = ttk.LabelFrame(self, text="KNN Result Visualizations (Matplotlib)", padding=8)
         right_frame.pack(side="right", fill="both", expand=True)
 
@@ -115,7 +106,6 @@ class MLChartsTab(ttk.Frame):
         self.canvas = FigureCanvasTkAgg(self.figure, master=right_frame)
         self.canvas.get_tk_widget().pack(fill="both", expand=True)
 
-    # Refresh the eligible player dropdown for the chosen season and re-run KNN
     def refresh(self):
         season = self.season_var.get()
         df = self.manager.get_dataframe(season)
@@ -132,7 +122,6 @@ class MLChartsTab(ttk.Frame):
 
         self.run_knn()
 
-    # Run KNN nearest performers and KNN evaluation for the selected season and k
     def run_knn(self):
         season = self.season_var.get()
         player_name = self.player_var.get()
@@ -181,7 +170,6 @@ class MLChartsTab(ttk.Frame):
 
         self.draw_chart()
 
-    # Draw whichever of the 3 ML visualizations (Scatter, Line, Confusion Matrix Heatmap) is selected
     def draw_chart(self):
         self.figure.clear()
         ax = self.figure.add_subplot(111)
@@ -197,7 +185,6 @@ class MLChartsTab(ttk.Frame):
         self.figure.tight_layout()
         self.canvas.draw()
 
-    # Visualization 1: Scatter Plot showing the selected player connected to their K nearest neighbors
     def _plot_neighborhood_scatter(self, ax):
         if not self.last_neighbor_result or self.last_neighbor_result.get("error"):
             msg = self.last_neighbor_result["error"] if self.last_neighbor_result else "Select a player."
@@ -222,7 +209,6 @@ class MLChartsTab(ttk.Frame):
             color="#cccccc", alpha=0.55, s=30, label="Other Players"
         )
 
-        # Draw dashed KNN connection lines from selected player to each nearest neighbor
         for n in neighbors:
             ax.plot(
                 [target[x_col], n[x_col]],
@@ -265,7 +251,6 @@ class MLChartsTab(ttk.Frame):
         ax.legend(fontsize=8)
         ax.grid(True, linestyle="--", alpha=0.35)
 
-    # Visualization 2: Line Chart of KNN Accuracy across K = 1, 3, 5, 7, 9, 11, 13
     def _plot_accuracy_vs_k(self, ax):
         season = self.season_var.get()
         df = self.manager.get_dataframe(season)
@@ -301,7 +286,6 @@ class MLChartsTab(ttk.Frame):
         ax.legend()
         ax.grid(True, linestyle="--", alpha=0.4)
 
-    # Visualization 3: 4x4 Confusion Matrix Heatmap (Actual vs KNN-Predicted Position)
     def _plot_confusion_matrix(self, ax):
         if not self.last_eval_result or self.last_eval_result.get("error"):
             msg = self.last_eval_result["error"] if self.last_eval_result else "Not enough data."

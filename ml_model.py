@@ -1,9 +1,6 @@
-# ml_model.py - Beginner-friendly KNN Nearest Performers, K-Tuning Curve, and Confusion Matrix
-
 import numpy as np
 from models import POSITIONS, MIN_MINUTES
 
-# Per-90 minute stats used as features for KNN Euclidean distance
 ML_FEATURES = [
     "goals_per90",
     "assists_per90",
@@ -17,18 +14,15 @@ ML_FEATURES = [
 ]
 
 
-# Standardize features using Z-score: (value - mean) / std
 def standardize_features(X, mean=None, std=None):
     if mean is None:
         mean = np.mean(X, axis=0)
     if std is None:
         std = np.std(X, axis=0)
-        # Replace 0 with 1 so we never divide by zero
         std = np.where(std == 0, 1.0, std)
     return (X - mean) / std, mean, std
 
 
-# Build a clean player dictionary from a DataFrame row
 def _row_to_player_dict(row):
     data = {
         "player_id": row["player_id"],
@@ -43,7 +37,6 @@ def _row_to_player_dict(row):
     return data
 
 
-# Find the K nearest performers around a chosen player using KNN Euclidean distance
 def find_k_nearest_performers(df, player_name, k=5, min_minutes=MIN_MINUTES):
     if df.empty:
         return {"error": "No player data available for this season."}
@@ -63,15 +56,12 @@ def find_k_nearest_performers(df, player_name, k=5, min_minutes=MIN_MINUTES):
 
     target_idx = matches[0]
 
-    # Step 1: Extract and standardize all per-90 stat features
     X_raw = eligible[ML_FEATURES].to_numpy(dtype=float)
     X_scaled, _, _ = standardize_features(X_raw)
 
-    # Step 2: Calculate Euclidean distance from the selected player to every other player
     target_vec = X_scaled[target_idx]
     distances = np.sqrt(np.sum((X_scaled - target_vec) ** 2, axis=1))
 
-    # Step 3: Pick the K closest performers (excluding the player themselves)
     sorted_indices = np.argsort(distances)
     neighbors = []
     for idx in sorted_indices:
@@ -95,7 +85,6 @@ def find_k_nearest_performers(df, player_name, k=5, min_minutes=MIN_MINUTES):
     }
 
 
-# Split the DataFrame 80% train / 20% test while keeping every position balanced
 def train_test_split_stratified(df, test_ratio=0.2, seed=42):
     rng = np.random.default_rng(seed)
     train_indices = []
@@ -113,7 +102,6 @@ def train_test_split_stratified(df, test_ratio=0.2, seed=42):
     return df.loc[train_indices].copy(), df.loc[test_indices].copy()
 
 
-# Predict one test player's position from the K closest training players
 def knn_predict_one(X_train, y_train, test_point, k=5):
     distances = np.sqrt(np.sum((X_train - test_point) ** 2, axis=1))
     nearest_indices = np.argsort(distances)[:k]
@@ -126,7 +114,6 @@ def knn_predict_one(X_train, y_train, test_point, k=5):
     return max(votes, key=votes.get)
 
 
-# Build a 4x4 Confusion Matrix (rows = Actual position, columns = Predicted position)
 def build_confusion_matrix(y_true, y_pred, labels=POSITIONS):
     label_to_idx = {label: i for i, label in enumerate(labels)}
     matrix = np.zeros((len(labels), len(labels)), dtype=int)
@@ -138,7 +125,6 @@ def build_confusion_matrix(y_true, y_pred, labels=POSITIONS):
     return matrix
 
 
-# Evaluate KNN classification accuracy and return the 4x4 Confusion Matrix
 def evaluate_knn_classifier(df, k=5, min_minutes=MIN_MINUTES):
     if df.empty:
         return {"error": "No player data available for this season."}
@@ -163,7 +149,6 @@ def evaluate_knn_classifier(df, k=5, min_minutes=MIN_MINUTES):
     X_test_raw = test_df[ML_FEATURES].to_numpy(dtype=float)
     y_test = test_df["position"].to_numpy()
 
-    # Fit mean/std only on training data to avoid data leakage
     X_train, mean, std = standardize_features(X_train_raw)
     X_test, _, _ = standardize_features(X_test_raw, mean, std)
 
@@ -184,7 +169,6 @@ def evaluate_knn_classifier(df, k=5, min_minutes=MIN_MINUTES):
     }
 
 
-# Evaluate KNN accuracy across multiple values of k for the Line Chart
 def evaluate_knn_over_k(df, k_values=(1, 3, 5, 7, 9, 11, 13), min_minutes=MIN_MINUTES):
     k_list = []
     acc_list = []

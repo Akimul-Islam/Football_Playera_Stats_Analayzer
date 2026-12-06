@@ -1,21 +1,16 @@
-# analysis.py - NumPy Per-90 season projection, weighted scoring, and leaderboard ranking
-
 import numpy as np
 from models import STAT_FIELDS, POSITIONS, WEIGHTS, MIN_MINUTES, SEASON_MINUTES
 
 
-# Convert a player's cumulative stats into a NumPy float array
 def get_stat_array(player):
     return np.array([player.stats[field] for field in STAT_FIELDS], dtype=float)
 
 
-# Convert the stat weights for a position into a NumPy float array
 def get_weight_array(position):
     weights = WEIGHTS[position]
     return np.array([weights.get(field, 0.0) for field in STAT_FIELDS], dtype=float)
 
 
-# Project a player's stats to a full 38-match season (3420 minutes) using Per-90 rate
 def project_stats(player):
     minutes = player.stats["minutes"]
     if minutes == 0:
@@ -24,7 +19,6 @@ def project_stats(player):
     return {field: round(float(value), 1) for field, value in zip(STAT_FIELDS, projected)}
 
 
-# Calculate a player's weighted performance score using NumPy dot product
 def calculate_score(player):
     minutes = player.stats["minutes"]
     if minutes == 0:
@@ -34,7 +28,6 @@ def calculate_score(player):
     return round(float(score), 1)
 
 
-# Build the ranked leaderboard for "All" or a specific position (players with >= 270 minutes)
 def build_leaderboard(players, position="All", min_minutes=MIN_MINUTES):
     eligible = []
     for player in players:
@@ -44,7 +37,6 @@ def build_leaderboard(players, position="All", min_minutes=MIN_MINUTES):
             continue
         eligible.append((player, calculate_score(player)))
 
-    # Find the highest score in each position so ratings scale from 0 to 100
     best_by_pos = {}
     for pos in POSITIONS:
         pos_scores = np.array([sc for pl, sc in eligible if pl.position == pos], dtype=float)
