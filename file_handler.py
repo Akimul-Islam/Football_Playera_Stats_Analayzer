@@ -1,5 +1,5 @@
+import csv
 import os
-import pandas as pd
 from models import Player, PLAYER_FIELDS, STAT_FIELDS, TEAM_CODES, POSITIONS
 
 PL_COLUMN_MAP = {
@@ -18,20 +18,16 @@ PL_COLUMN_MAP = {
 }
 
 
-def clean_pl_dataframe(df):
-    df = df.copy()
-
-    for col in df.columns:
-        if "%" in col:
-            df[col] = df[col].astype(str).str.replace("%", "", regex=False).str.strip()
-            df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0.0)
-
-    if "Club" in df.columns:
-        df["Club"] = df["Club"].astype(str).str.strip().replace({"Brighton": "Brighton & Hove Albion"})
-    if "Position" in df.columns:
-        df["Position"] = df["Position"].astype(str).str.strip().replace({"GK": "GKP"})
-
-    return df
+def _parse_non_negative_int(value):
+    if value is None:
+        return 0
+    text = str(value).replace("%", "").strip()
+    if text == "":
+        return 0
+    try:
+        return max(0, int(float(text)))
+    except (ValueError, TypeError):
+        return 0
 
 
 def import_pl_dataset(pl_csv_path):
@@ -41,40 +37,44 @@ def import_pl_dataset(pl_csv_path):
         return players, skipped
 
     try:
-        df = pd.read_csv(pl_csv_path, encoding="utf-8-sig")
+        with open(pl_csv_path, mode="r", newline="", encoding="utf-8-sig") as file:
+            reader = csv.DictReader(file)
+            club_counts = {}
+            for row in reader:
+                try:
+                    name = str(row.get("Player Name", "")).strip()
+                    team = str(row.get("Club", "")).strip()
+                    if team == "Brighton":
+                        team = "Brighton & Hove Albion"
+
+                    position = str(row.get("Position", "")).strip()
+                    if position == "GK":
+                        position = "GKP"
+
+                    appearances = _parse_non_negative_int(row.get("Appearances", 0))
+
+                    if not name or team not in TEAM_CODES or position not in POSITIONS:
+                        skipped += 1
+                        continue
+
+                    jersey = club_counts.get(team, 0) + 1
+                    if jersey > 99:
+                        skipped += 1
+                        continue
+                    club_counts[team] = jersey
+
+                    player_id = f"{TEAM_CODES[team]}-{jersey:02d}"
+
+                    stats = {
+                        field: _parse_non_negative_int(row.get(raw_col, 0))
+                        for raw_col, field in PL_COLUMN_MAP.items()
+                    }
+
+                    players.append(Player(player_id, name, team, jersey, position, appearances, stats))
+                except (KeyError, ValueError, TypeError, AttributeError):
+                    skipped += 1
     except OSError:
-        return players, skipped
-
-    df = clean_pl_dataframe(df)
-
-    club_counts = {}
-    for _, row in df.iterrows():
-        try:
-            name = str(row["Player Name"]).strip()
-            team = str(row["Club"]).strip()
-            position = str(row["Position"]).strip()
-            appearances = int(pd.to_numeric(row["Appearances"], errors="coerce") or 0)
-
-            if not name or team not in TEAM_CODES or position not in POSITIONS:
-                skipped += 1
-                continue
-
-            jersey = club_counts.get(team, 0) + 1
-            if jersey > 99:
-                skipped += 1
-                continue
-            club_counts[team] = jersey
-
-            player_id = f"{TEAM_CODES[team]}-{jersey:02d}"
-
-            stats = {}
-            for raw_col, field in PL_COLUMN_MAP.items():
-                val = pd.to_numeric(row.get(raw_col, 0), errors="coerce")
-                stats[field] = max(0, int(0 if pd.isna(val) else val))
-
-            players.append(Player(player_id, name, team, jersey, position, appearances, stats))
-        except (KeyError, ValueError, TypeError):
-            skipped += 1
+        return [], 0
 
     return players, skipped
 
@@ -95,15 +95,17 @@ def load_players(filepath, seed_pl_path=None):
 
     if os.path.exists(filepath):
         try:
-            df = pd.read_csv(filepath, encoding="utf-8-sig")
-            if "player_id" in df.columns and "minutes" in df.columns:
-                for _, row in df.iterrows():
-                    try:
-                        players.append(Player.from_dict(row.to_dict()))
-                    except (KeyError, ValueError, TypeError, AttributeError):
-                        skipped += 1
-                return players, skipped
-        except (OSError, pd.errors.EmptyDataError):
+            with open(filepath, mode="r", newline="", encoding="utf-8-sig") as file:
+                reader = csv.DictReader(file)
+                fieldnames = reader.fieldnames or []
+                if "player_id" in fieldnames and "minutes" in fieldnames:
+                    for row in reader:
+                        try:
+                            players.append(Player.from_dict(row))
+                        except (KeyError, ValueError, TypeError, AttributeError):
+                            skipped += 1
+                    return players, skipped
+        except OSError:
             pass
 
     if seed_pl_path and os.path.exists(seed_pl_path):
@@ -120,23 +122,11 @@ def save_players(filepath, players):
         folder = os.path.dirname(filepath)
         if folder:
             os.makedirs(folder, exist_ok=True)
-        rows = [player.to_dict() for player in players]
-        df = pd.DataFrame(rows, columns=PLAYER_FIELDS)
-        df.to_csv(filepath, index=False, encoding="utf-8")
+        with open(filepath, mode="w", newline="", encoding="utf-8") as file:
+            writer = csv.DictWriter(file, fieldnames=PLAYER_FIELDS)
+            writer.writeheader()
+            for player in players:
+                writer.writerow(player.to_dict())
         return True
     except OSError:
         return False
-
-
-def players_to_dataframe(players):
-    if not players:
-        return pd.DataFrame(columns=PLAYER_FIELDS)
-
-    df = pd.DataFrame([p.to_dict() for p in players])
-
-    ninety_count = df["minutes"].replace(0, pd.NA) / 90.0
-    for field in STAT_FIELDS:
-        if field != "minutes":
-            df[f"{field}_per90"] = (df[field] / ninety_count).fillna(0.0).round(2)
-
-    return df

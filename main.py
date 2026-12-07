@@ -6,7 +6,7 @@ from manager import PlayerManager
 from gui_players import PlayersTab
 from gui_matchday import MatchDayTab
 from gui_leaderboard import LeaderboardTab
-from gui_ml import MLChartsTab
+from gui_ml import PlayerScoutingTab
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -19,8 +19,9 @@ def main():
     manager.load_all()
 
     root = tk.Tk()
-    root.title("Premier League Player Analyzer (2024-25 & 2025-26 | KNN & Charts)")
-    root.geometry("1220x740")
+    root.title("Premier League Player Performance Analyzer")
+    root.geometry("1280x780")
+    root.minsize(1060, 660)
 
     notebook = ttk.Notebook(root)
     notebook.pack(fill="both", expand=True)
@@ -34,9 +35,11 @@ def main():
     tabs.append(PlayersTab(notebook, manager, refresh_all))
     tabs.append(MatchDayTab(notebook, manager, refresh_all))
     tabs.append(LeaderboardTab(notebook, manager, refresh_all))
-    tabs.append(MLChartsTab(notebook, manager, refresh_all))
+    tabs.append(PlayerScoutingTab(notebook, manager, refresh_all))
 
-    for tab, title in zip(tabs, ("Players", "Match Day", "Leaderboard", "ML & Charts")):
+    for tab, title in zip(
+        tabs, ("Players", "Match Day", "Leaderboard", "Player Scouting (KNN)")
+    ):
         notebook.add(tab, text=title)
 
     def save_now():

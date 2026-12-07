@@ -166,6 +166,3 @@ class PlayerManager:
     def get_leaderboard(self, position="All", season="2024-25"):
         min_mins = self.get_min_minutes(season)
         return analysis.build_leaderboard(self.season_players[season], position, min_minutes=min_mins)
-
-    def get_dataframe(self, season="2024-25"):
-        return file_handler.players_to_dataframe(self.season_players[season])

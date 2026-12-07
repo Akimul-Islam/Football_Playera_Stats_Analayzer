@@ -7,311 +7,434 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from models import POSITIONS, SEASONS
 import ml_model
 
+SELECTED_COLOR = "#dc2626"
+NEIGHBOUR_COLORS = ("#2563eb", "#16a34a", "#d97706")
 
-class MLChartsTab(ttk.Frame):
+CHART_OPTIONS = (
+    "KNN Player Similarity Radar Chart",
+    "KNN Neighbour Distance Bar Chart",
+    "KNN Statistical Feature Comparison",
+)
+
+CHART_CAPTIONS = {
+    "KNN Player Similarity Radar Chart": (
+        "Selected player's profile vs. the average profile of the three nearest neighbours. "
+        "Scale 0.0 - 1.0 is the within-position percentile (0.5 = position median)."
+    ),
+    "KNN Neighbour Distance Bar Chart": (
+        "Euclidean distance (in standardized feature space) from the selected player to each neighbour. "
+        "A shorter bar means a more similar player."
+    ),
+    "KNN Statistical Feature Comparison": (
+        "Each KNN feature (per appearance) for the selected player and each neighbour, normalized 0 - 1 "
+        "against the same-position pool. Bars of similar height show where the players match."
+    ),
+}
+
+
+class PlayerScoutingTab(ttk.Frame):
+
     def __init__(self, parent, manager, on_change):
         super().__init__(parent, padding=10)
         self.manager = manager
         self.on_change = on_change
 
         self.season_var = tk.StringVar(value="2024-25")
+        self.pos_filter_var = tk.StringVar(value="All")
         self.player_var = tk.StringVar()
-        self.k_var = tk.StringVar(value="5")
-        self.chart_var = tk.StringVar(value="Scatter Plot: KNN Neighborhood Map")
-        self.summary_var = tk.StringVar(value="Select a season and player to view KNN results.")
-        self.last_neighbor_result = None
-        self.last_eval_result = None
+        self.chart_var = tk.StringVar(value=CHART_OPTIONS[0])
+        self.header_var = tk.StringVar(value="Select a player to view their three nearest statistical neighbours.")
+        self.caption_var = tk.StringVar(value=CHART_CAPTIONS[CHART_OPTIONS[0]])
+
+        self.label_to_id = {}
+        self.last_knn_result = None
 
         self.build_ui()
 
     def build_ui(self):
-        left_frame = ttk.Frame(self, width=380)
-        left_frame.pack(side="left", fill="y", padx=(0, 10))
+        top_bar = ttk.Frame(self)
+        top_bar.pack(fill="x", pady=(0, 8))
 
-        ctrl_frame = ttk.LabelFrame(left_frame, text="KNN Nearest Performers", padding=8)
-        ctrl_frame.pack(fill="x", pady=(0, 10))
-
-        row0 = ttk.Frame(ctrl_frame)
-        row0.pack(fill="x", pady=3)
-        ttk.Label(row0, text="Season:", width=11).pack(side="left")
-        season_combo = ttk.Combobox(
-            row0, textvariable=self.season_var, values=SEASONS, state="readonly", width=12
+        ttk.Label(top_bar, text="Season:", font=("Arial", 10, "bold")).pack(side="left", padx=(0, 4))
+        season_cb = ttk.Combobox(
+            top_bar, textvariable=self.season_var, values=SEASONS, state="readonly", width=10
         )
-        season_combo.pack(side="left", padx=4)
-        season_combo.bind("<<ComboboxSelected>>", lambda e: self.refresh())
+        season_cb.pack(side="left", padx=(0, 14))
+        season_cb.bind("<<ComboboxSelected>>", lambda e: self.refresh())
 
-        row1 = ttk.Frame(ctrl_frame)
-        row1.pack(fill="x", pady=3)
-        ttk.Label(row1, text="Player:", width=11).pack(side="left")
-        self.player_combo = ttk.Combobox(
-            row1, textvariable=self.player_var, state="readonly", width=24
+        ttk.Label(top_bar, text="Filter Position:", font=("Arial", 10, "bold")).pack(side="left", padx=(0, 4))
+        pos_cb = ttk.Combobox(
+            top_bar, textvariable=self.pos_filter_var, values=("All",) + POSITIONS, state="readonly", width=8
         )
-        self.player_combo.pack(side="left", padx=4)
-        self.player_combo.bind("<<ComboboxSelected>>", lambda e: self.run_knn())
+        pos_cb.pack(side="left", padx=(0, 14))
+        pos_cb.bind("<<ComboboxSelected>>", lambda e: self._populate_player_dropdown())
 
-        row2 = ttk.Frame(ctrl_frame)
-        row2.pack(fill="x", pady=3)
-        ttk.Label(row2, text="Neighbors (k):", width=11).pack(side="left")
-        k_combo = ttk.Combobox(
-            row2, textvariable=self.k_var, values=("1", "3", "5", "7", "9", "11", "13"), state="readonly", width=6
+        ttk.Label(top_bar, text="Select Player:", font=("Arial", 10, "bold")).pack(side="left", padx=(0, 4))
+        self.player_cb = ttk.Combobox(top_bar, textvariable=self.player_var, state="readonly", width=40)
+        self.player_cb.pack(side="left", padx=(0, 8))
+        self.player_cb.bind("<<ComboboxSelected>>", lambda e: self.run_knn_analysis())
+
+        banner_frame = ttk.LabelFrame(self, text="Selected Player", padding=(10, 6))
+        banner_frame.pack(fill="x", pady=(0, 8))
+        ttk.Label(
+            banner_frame,
+            textvariable=self.header_var,
+            font=("Arial", 10, "bold"),
+            justify="left",
+            wraplength=1000,
+        ).pack(anchor="w")
+
+        nb_frame = ttk.LabelFrame(self, text="Three Nearest Statistical Neighbours (K = 3)", padding=6)
+        nb_frame.pack(fill="x", pady=(0, 8))
+
+        nb_cols = ("rank", "name", "team", "apps", "similarity", "distance")
+        self.nb_tree = ttk.Treeview(nb_frame, columns=nb_cols, show="headings", height=3)
+        nb_specs = (
+            ("rank", "#", 40, "center"),
+            ("name", "Player", 200, "w"),
+            ("team", "Club", 190, "w"),
+            ("apps", "Apps", 60, "center"),
+            ("similarity", "Similarity", 100, "center"),
+            ("distance", "Euclidean Distance", 130, "center"),
         )
-        k_combo.pack(side="left", padx=4)
-        k_combo.bind("<<ComboboxSelected>>", lambda e: self.run_knn())
-        ttk.Button(row2, text="Run KNN", command=self.run_knn).pack(side="left", padx=8)
+        for col, title, width, anchor in nb_specs:
+            self.nb_tree.heading(col, text=title)
+            self.nb_tree.column(col, width=width, minwidth=40, anchor=anchor)
+        self.nb_tree.pack(fill="x")
+
+        chart_frame = ttk.LabelFrame(self, text="KNN Visualization", padding=8)
+        chart_frame.pack(fill="both", expand=True)
+
+        chart_bar = ttk.Frame(chart_frame)
+        chart_bar.pack(fill="x", pady=(0, 4))
+
+        ttk.Label(chart_bar, text="Select Graph:", font=("Arial", 10, "bold")).pack(side="left", padx=(0, 6))
+        chart_cb = ttk.Combobox(
+            chart_bar, textvariable=self.chart_var, values=CHART_OPTIONS, state="readonly", width=36
+        )
+        chart_cb.pack(side="left", padx=(0, 14))
+        chart_cb.bind("<<ComboboxSelected>>", lambda e: self.draw_selected_chart())
 
         ttk.Label(
-            ctrl_frame,
-            textvariable=self.summary_var,
+            chart_bar,
+            textvariable=self.caption_var,
+            font=("Arial", 9),
             justify="left",
-            wraplength=350,
-        ).pack(anchor="w", pady=(6, 2))
+            wraplength=680,
+        ).pack(side="left", fill="x", expand=True)
 
-        table_frame = ttk.LabelFrame(left_frame, text="K Nearest Performers Table", padding=8)
-        table_frame.pack(fill="both", expand=True)
-
-        cols = ("rank", "name", "team", "pos", "sim")
-        self.tree = ttk.Treeview(table_frame, columns=cols, show="headings", height=10)
-        self.tree.heading("rank", text="#")
-        self.tree.heading("name", text="Player")
-        self.tree.heading("team", text="Team")
-        self.tree.heading("pos", text="Pos")
-        self.tree.heading("sim", text="Match %")
-
-        self.tree.column("rank", width=32, anchor="center")
-        self.tree.column("name", width=125, anchor="w")
-        self.tree.column("team", width=110, anchor="w")
-        self.tree.column("pos", width=40, anchor="center")
-        self.tree.column("sim", width=58, anchor="center")
-        self.tree.pack(fill="both", expand=True)
-
-        right_frame = ttk.LabelFrame(self, text="KNN Result Visualizations (Matplotlib)", padding=8)
-        right_frame.pack(side="right", fill="both", expand=True)
-
-        chart_bar = ttk.Frame(right_frame)
-        chart_bar.pack(fill="x", pady=(0, 6))
-        ttk.Label(chart_bar, text="Visualization:").pack(side="left", padx=(0, 4))
-        chart_options = (
-            "Scatter Plot: KNN Neighborhood Map",
-            "Line Chart: KNN Accuracy vs K",
-            "Heatmap: KNN Confusion Matrix",
-        )
-        chart_combo = ttk.Combobox(
-            chart_bar, textvariable=self.chart_var, values=chart_options, state="readonly", width=36
-        )
-        chart_combo.pack(side="left", padx=4)
-        chart_combo.bind("<<ComboboxSelected>>", lambda e: self.draw_chart())
-        ttk.Button(chart_bar, text="Redraw", command=self.draw_chart).pack(side="left", padx=4)
-
-        self.figure = Figure(figsize=(6.8, 5.2), dpi=100)
-        self.canvas = FigureCanvasTkAgg(self.figure, master=right_frame)
+        self.figure = Figure(figsize=(8.0, 4.8), dpi=100, facecolor="#ffffff")
+        self.canvas = FigureCanvasTkAgg(self.figure, master=chart_frame)
         self.canvas.get_tk_widget().pack(fill="both", expand=True)
 
     def refresh(self):
+        self._populate_player_dropdown()
+
+    def _populate_player_dropdown(self):
         season = self.season_var.get()
-        df = self.manager.get_dataframe(season)
-        min_mins = self.manager.get_min_minutes(season)
+        pos_filter = self.pos_filter_var.get()
+        players = self.manager.get_all_players(season)
+        eligible = ml_model.get_eligible_players(
+            players, min_appearances=ml_model.DEFAULT_MIN_APPEARANCES, position=pos_filter
+        )
+        eligible.sort(key=lambda p: (p.name.lower(), p.team.lower()))
 
-        eligible_names = sorted(df[df["minutes"] >= min_mins]["name"].tolist()) if not df.empty else []
-        self.player_combo["values"] = eligible_names
+        self.label_to_id = {}
+        labels = []
+        for p in eligible:
+            label = f"{p.name} - {p.team} ({p.position})"
+            if label in self.label_to_id:
+                label = f"{p.name} - {p.team} ({p.position}, {p.player_id})"
+            self.label_to_id[label] = p.player_id
+            labels.append(label)
 
-        if eligible_names:
-            if self.player_var.get() not in eligible_names:
-                self.player_var.set(eligible_names[0])
+        self.player_cb["values"] = labels
+        if labels:
+            if self.player_var.get() not in self.label_to_id:
+                self.player_var.set(labels[0])
         else:
             self.player_var.set("")
 
-        self.run_knn()
+        self.run_knn_analysis()
 
-    def run_knn(self):
+    def run_knn_analysis(self):
         season = self.season_var.get()
-        player_name = self.player_var.get()
-        k = int(self.k_var.get())
+        players = self.manager.get_all_players(season)
+        selected_id = self.label_to_id.get(self.player_var.get())
 
-        self.tree.delete(*self.tree.get_children())
+        self.nb_tree.delete(*self.nb_tree.get_children())
 
-        df = self.manager.get_dataframe(season)
-        min_mins = self.manager.get_min_minutes(season)
-
-        self.last_eval_result = ml_model.evaluate_knn_classifier(df, k=k, min_minutes=min_mins)
-
-        if not player_name:
-            self.last_neighbor_result = {
-                "error": (
-                    f"No players with recorded minutes in season {season} yet.\n"
-                    "Go to Match Day tab (select 2025-26) to add player stats first."
-                )
-            }
-            self.summary_var.set(self.last_neighbor_result["error"])
-            self.draw_chart()
+        if not selected_id:
+            msg = (
+                f"No players with at least {ml_model.DEFAULT_MIN_APPEARANCES} appearances "
+                f"found in {season} for the selected filter."
+            )
+            self._show_error(msg)
             return
 
-        result = ml_model.find_k_nearest_performers(df, player_name, k=k, min_minutes=min_mins)
-        self.last_neighbor_result = result
+        result = ml_model.find_similar_players_knn(
+            players,
+            selected_player_id=selected_id,
+            k=ml_model.DEFAULT_K,
+            min_appearances=ml_model.DEFAULT_MIN_APPEARANCES,
+        )
 
         if result["error"]:
-            self.summary_var.set(result["error"])
-        else:
-            t = result["target"]
-            acc_line = ""
-            if self.last_eval_result and not self.last_eval_result.get("error"):
-                acc_line = f"\nKNN Model Accuracy (k={k}): {self.last_eval_result['accuracy']}%"
+            self._show_error(result["error"])
+            return
 
-            self.summary_var.set(
-                f"Season {season} | {t['name']} ({t['team']}, {t['position']})\n"
-                f"Apps: {t['appearances']} | Mins: {t['minutes']} | "
-                f"Goals/90: {t['goals_per90']} | Ast/90: {t['assists_per90']}{acc_line}"
+        self.last_knn_result = result
+        t = result["target"]
+        header = (
+            f"{t['name']}   |   Position: {result['position_full']}   |   "
+            f"Club: {t['team']}   |   Appearances: {t['appearances']}   |   "
+            f"Compared against {result['pool_size'] - 1} other qualified {result['position']} player(s)"
+        )
+        if result["warning"]:
+            header += f"\nNote: {result['warning']}"
+        self.header_var.set(header)
+
+        for nb in result["neighbors"]:
+            self.nb_tree.insert(
+                "",
+                "end",
+                values=(
+                    f"#{nb['rank']}",
+                    nb["name"],
+                    nb["team"],
+                    nb["appearances"],
+                    f"{nb['similarity']:.1f}%",
+                    f"{nb['distance']:.2f}",
+                ),
             )
-            for n in result["neighbors"]:
-                self.tree.insert(
-                    "",
-                    "end",
-                    values=(n["rank"], n["name"], n["team"], n["position"], f"{n['similarity']}%"),
-                )
 
-        self.draw_chart()
+        self.draw_selected_chart()
 
-    def draw_chart(self):
+    def _show_error(self, msg):
+        self.last_knn_result = {"error": msg}
+        self.header_var.set(msg)
+        self.draw_selected_chart()
+
+    def draw_selected_chart(self):
+        selected = self.chart_var.get()
+        self.caption_var.set(CHART_CAPTIONS.get(selected, ""))
+
+        if not self._has_result():
+            self._draw_placeholder()
+            return
+
+        if selected == CHART_OPTIONS[0]:
+            self.draw_radar_chart()
+        elif selected == CHART_OPTIONS[1]:
+            self.draw_distance_chart()
+        else:
+            self.draw_feature_comparison_chart()
+
+    def _draw_placeholder(self):
         self.figure.clear()
         ax = self.figure.add_subplot(111)
-        choice = self.chart_var.get()
-
-        if choice == "Scatter Plot: KNN Neighborhood Map":
-            self._plot_neighborhood_scatter(ax)
-        elif choice == "Line Chart: KNN Accuracy vs K":
-            self._plot_accuracy_vs_k(ax)
-        elif choice == "Heatmap: KNN Confusion Matrix":
-            self._plot_confusion_matrix(ax)
-
-        self.figure.tight_layout()
+        msg = "Select a player to view this chart."
+        if self.last_knn_result and self.last_knn_result.get("error"):
+            msg = self.last_knn_result["error"]
+        ax.text(0.5, 0.5, msg, ha="center", va="center", fontsize=10, color="#52606d", wrap=True)
+        ax.axis("off")
         self.canvas.draw()
 
-    def _plot_neighborhood_scatter(self, ax):
-        if not self.last_neighbor_result or self.last_neighbor_result.get("error"):
-            msg = self.last_neighbor_result["error"] if self.last_neighbor_result else "Select a player."
-            ax.text(0.5, 0.5, msg, ha="center", va="center", wrap=True)
-            ax.axis("off")
-            return
+    def _has_result(self):
+        return bool(self.last_knn_result) and not self.last_knn_result.get("error")
 
-        target = self.last_neighbor_result["target"]
-        neighbors = self.last_neighbor_result["neighbors"]
-        eligible = self.last_neighbor_result["eligible_df"]
-        season = self.season_var.get()
+    def draw_radar_chart(self):
+        fig = self.figure
+        fig.clear()
+        res = self.last_knn_result
+        labels = res["feature_labels"]
+        target_vals = res["radar_target"]
+        avg_vals = res["radar_neighbors_avg"]
+        n_vars = len(labels)
 
-        if target["position"] == "GKP":
-            x_col, y_col = "saves_per90", "clean_sheets_per90"
-            x_label, y_label = "Saves per 90 Minutes", "Clean Sheets per 90 Minutes"
-        else:
-            x_col, y_col = "shots_per90", "tackles_per90"
-            x_label, y_label = "Shots per 90 Minutes", "Tackles per 90 Minutes"
+        ax = fig.add_subplot(111, projection="polar")
+        ax.set_facecolor("#ffffff")
+        ax.set_theta_offset(np.pi / 2.0)
+        ax.set_theta_direction(-1)
+        ax.grid(False)
+        ax.spines["polar"].set_visible(False)
+        ax.set_xticks([])
+        ax.set_yticks([])
 
-        ax.scatter(
-            eligible[x_col], eligible[y_col],
-            color="#cccccc", alpha=0.55, s=30, label="Other Players"
-        )
+        angles = np.linspace(0.0, 2.0 * np.pi, n_vars, endpoint=False).tolist()
+        angles_closed = angles + [angles[0]]
+        target_closed = list(target_vals) + [target_vals[0]]
+        avg_closed = list(avg_vals) + [avg_vals[0]]
 
-        for n in neighbors:
+        levels = (0.2, 0.4, 0.6, 0.8, 1.0)
+        mid_angle = (angles[0] + angles[1]) / 2.0
+        cos_half = float(np.cos(np.pi / n_vars))
+        for level in levels:
+            is_outer = level == 1.0
             ax.plot(
-                [target[x_col], n[x_col]],
-                [target[y_col], n[y_col]],
-                color="#1f77b4", linestyle="--", linewidth=1.2, alpha=0.75
+                angles_closed,
+                [level] * len(angles_closed),
+                color="#94a3b8" if is_outer else "#cbd5e1",
+                linewidth=1.2 if is_outer else 0.8,
+                linestyle="-" if is_outer else "--",
+                zorder=1,
             )
-
-        ax.scatter(
-            [n[x_col] for n in neighbors],
-            [n[y_col] for n in neighbors],
-            color="#1f77b4", s=85, zorder=4, label=f"{len(neighbors)} Nearest Performers"
-        )
-        for n in neighbors:
-            ax.annotate(
-                n["name"],
-                (n[x_col], n[y_col]),
-                textcoords="offset points",
-                xytext=(5, 4),
-                fontsize=8,
-                color="#104e8b",
-            )
-
-        ax.scatter(
-            [target[x_col]], [target[y_col]],
-            color="#d62728", marker="*", s=240, zorder=5, label=f"Selected: {target['name']}"
-        )
-        ax.annotate(
-            target["name"],
-            (target[x_col], target[y_col]),
-            textcoords="offset points",
-            xytext=(6, -12),
-            fontsize=9,
-            fontweight="bold",
-            color="#a31515",
-        )
-
-        ax.set_xlabel(x_label)
-        ax.set_ylabel(y_label)
-        ax.set_title(f"KNN Neighborhood Map ({season}) - {target['name']} (k={len(neighbors)})")
-        ax.legend(fontsize=8)
-        ax.grid(True, linestyle="--", alpha=0.35)
-
-    def _plot_accuracy_vs_k(self, ax):
-        season = self.season_var.get()
-        df = self.manager.get_dataframe(season)
-        min_mins = self.manager.get_min_minutes(season)
-
-        k_vals, acc_vals = ml_model.evaluate_knn_over_k(
-            df, k_values=(1, 3, 5, 7, 9, 11, 13), min_minutes=min_mins
-        )
-        if not k_vals:
             ax.text(
-                0.5, 0.5,
-                f"Need at least 10 players with recorded minutes in {season}\nto plot KNN Accuracy vs K.",
-                ha="center", va="center", wrap=True
+                mid_angle,
+                level * cos_half + 0.025,
+                f"{level:.1f}",
+                ha="center",
+                va="center",
+                fontsize=7.5,
+                color="#64748b",
+                zorder=2,
             )
-            ax.axis("off")
-            return
 
-        selected_k = int(self.k_var.get())
-        ax.plot(k_vals, acc_vals, marker="o", linewidth=2.2, color="#2b7bba", label="KNN Accuracy")
+        for angle in angles:
+            ax.plot([angle, angle], [0.0, 1.0], color="#cbd5e1", linewidth=0.9, zorder=1)
 
-        if selected_k in k_vals:
-            idx = k_vals.index(selected_k)
-            ax.scatter([selected_k], [acc_vals[idx]], color="#d62728", s=110, zorder=5, label=f"Selected k={selected_k}")
+        k_count = len(res["neighbors"])
+        ax.plot(
+            angles_closed,
+            avg_closed,
+            color="#1d4ed8",
+            linewidth=2.1,
+            linestyle="--",
+            marker="o",
+            markersize=5,
+            label=f"Average of {k_count} nearest {res['position']} neighbours",
+            zorder=3,
+        )
+        ax.fill(angles_closed, avg_closed, color="#3b82f6", alpha=0.18, zorder=2)
 
-        for k_val, acc in zip(k_vals, acc_vals):
-            ax.text(k_val, acc + 1.2, f"{acc}%", ha="center", va="bottom", fontsize=9)
+        target_name = res["target"]["name"]
+        ax.plot(
+            angles_closed,
+            target_closed,
+            color=SELECTED_COLOR,
+            linewidth=2.5,
+            marker="o",
+            markersize=6,
+            label=f"{target_name} (selected)",
+            zorder=4,
+        )
+        ax.fill(angles_closed, target_closed, color="#ef4444", alpha=0.24, zorder=3)
 
-        ax.set_xticks(k_vals)
-        ax.set_ylim(max(0, min(acc_vals) - 10), min(105, max(acc_vals) + 10))
-        ax.set_xlabel("Number of Neighbors (k)")
-        ax.set_ylabel("KNN Test Accuracy (%)")
-        ax.set_title(f"KNN Accuracy vs. Number of Neighbors ({season})")
-        ax.legend()
-        ax.grid(True, linestyle="--", alpha=0.4)
+        for angle, label in zip(angles, labels):
+            x_dir = float(np.sin(angle))
+            y_dir = float(np.cos(angle))
+            if abs(x_dir) < 0.15:
+                ha = "center"
+            elif x_dir > 0:
+                ha = "left"
+            else:
+                ha = "right"
+            if y_dir > 0.75:
+                va = "bottom"
+            elif y_dir < -0.75:
+                va = "top"
+            else:
+                va = "center"
+            ax.text(angle, 1.09, label, ha=ha, va=va, fontsize=9, fontweight="bold", color="#1e293b", zorder=5)
 
-    def _plot_confusion_matrix(self, ax):
-        if not self.last_eval_result or self.last_eval_result.get("error"):
-            msg = self.last_eval_result["error"] if self.last_eval_result else "Not enough data."
-            ax.text(0.5, 0.5, msg, ha="center", va="center", wrap=True)
-            ax.axis("off")
-            return
+        ax.set_ylim(0.0, 1.22)
+        ax.set_title(
+            f"{target_name} vs. Average of Top-{k_count} Similar {res['position']}s ({self.season_var.get()})",
+            fontsize=11,
+            fontweight="bold",
+            pad=22,
+            color="#0f172a",
+        )
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.06), ncol=2, fontsize=8.5, frameon=True)
+        fig.subplots_adjust(top=0.86, bottom=0.14, left=0.1, right=0.9)
+        self.canvas.draw()
 
-        matrix = self.last_eval_result["matrix"]
-        acc = self.last_eval_result["accuracy"]
-        k = self.k_var.get()
-        season = self.season_var.get()
+    def draw_distance_chart(self):
+        fig = self.figure
+        fig.clear()
+        ax = fig.add_subplot(111)
+        res = self.last_knn_result
+        neighbors = sorted(res["neighbors"], key=lambda nb: nb["distance"])
 
-        im = ax.imshow(matrix, cmap="Blues")
-        ax.set_xticks(np.arange(len(POSITIONS)))
-        ax.set_yticks(np.arange(len(POSITIONS)))
-        ax.set_xticklabels(POSITIONS)
-        ax.set_yticklabels(POSITIONS)
-        ax.set_xlabel("Predicted Position")
-        ax.set_ylabel("Actual Position")
-        ax.set_title(f"KNN Confusion Matrix Heatmap ({season} | k={k}, Accuracy={acc}%)")
+        names = [f"#{nb['rank']}  {nb['name']} ({nb['team']})" for nb in neighbors]
+        distances = [nb["distance"] for nb in neighbors]
+        colors = [NEIGHBOUR_COLORS[(nb["rank"] - 1) % len(NEIGHBOUR_COLORS)] for nb in neighbors]
 
-        max_val = matrix.max() if matrix.size > 0 else 1
-        for i in range(len(POSITIONS)):
-            for j in range(len(POSITIONS)):
-                val = matrix[i, j]
-                color = "white" if val > max_val * 0.5 else "black"
-                ax.text(j, i, str(val), ha="center", va="center", color=color, fontsize=11, fontweight="bold")
+        y_pos = np.arange(len(neighbors))
+        bars = ax.barh(y_pos, distances, color=colors, height=0.55, edgecolor="#1f2933", linewidth=0.4)
+        ax.set_yticks(y_pos)
+        ax.set_yticklabels(names, fontsize=9)
+        ax.invert_yaxis()
 
-        self.figure.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
+        max_d = max(distances) if distances else 1.0
+        ax.set_xlim(0, max_d * 1.35 if max_d > 0 else 1.0)
+        for bar, nb in zip(bars, neighbors):
+            ax.text(
+                bar.get_width() + max(max_d, 0.01) * 0.02,
+                bar.get_y() + bar.get_height() / 2,
+                f"d = {nb['distance']:.2f}   ({nb['similarity']:.1f}% similar)",
+                va="center",
+                fontsize=8.5,
+                color="#1f2933",
+            )
+
+        ax.set_xlabel("Euclidean distance (standardized per-appearance features)  -  shorter = more similar", fontsize=9)
+        ax.set_title(
+            f"Nearest Neighbours of {res['target']['name']} (sorted by distance)",
+            fontsize=11,
+            fontweight="bold",
+        )
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        ax.grid(axis="x", linestyle="--", alpha=0.35)
+        fig.tight_layout(pad=1.2)
+        self.canvas.draw()
+
+    def draw_feature_comparison_chart(self):
+        fig = self.figure
+        fig.clear()
+        ax = fig.add_subplot(111)
+        res = self.last_knn_result
+        features = res["features"]
+        labels = [lbl.replace(" / App", "\n/ App") for lbl in res["feature_labels"]]
+        neighbors = res["neighbors"]
+
+        series = [(
+            f"{res['target']['name']} (selected)",
+            res["radar_target"],
+            SELECTED_COLOR,
+        )]
+        for nb in neighbors:
+            series.append((
+                f"#{nb['rank']} {nb['name']}",
+                nb["normalized"],
+                NEIGHBOUR_COLORS[(nb["rank"] - 1) % len(NEIGHBOUR_COLORS)],
+            ))
+
+        x = np.arange(len(features))
+        n_series = len(series)
+        width = 0.8 / n_series
+        for i, (name, norm_vals, color) in enumerate(series):
+            offsets = x - 0.4 + width * (i + 0.5)
+            ax.bar(offsets, norm_vals, width=width * 0.92, color=color, alpha=0.85, label=name,
+                   edgecolor="#ffffff", linewidth=0.4)
+
+        ax.set_xticks(x)
+        ax.set_xticklabels(labels, fontsize=8.5)
+        ax.set_ylim(0, 1.12)
+        ax.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
+        ax.set_ylabel("Normalized value (0 - 1)", fontsize=9)
+        ax.set_title(
+            f"Per-Appearance Feature Comparison: {res['target']['name']} vs. 3 Nearest Neighbours",
+            fontsize=11,
+            fontweight="bold",
+        )
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        ax.grid(axis="y", linestyle="--", alpha=0.35)
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=min(n_series, 4), fontsize=8.5, frameon=True)
+        fig.subplots_adjust(top=0.9, bottom=0.26, left=0.08, right=0.98)
+        self.canvas.draw()
+
+
+MLChartsTab = PlayerScoutingTab
