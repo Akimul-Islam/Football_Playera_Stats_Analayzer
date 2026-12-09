@@ -38,7 +38,7 @@ def main():
     tabs.append(PlayerScoutingTab(notebook, manager, refresh_all))
 
     for tab, title in zip(
-        tabs, ("Players", "Match Day", "Leaderboard", "Player Scouting (KNN)")
+        tabs, ("Players", "Match Day", "Leaderboard", "Player Scouting")
     ):
         notebook.add(tab, text=title)
 
