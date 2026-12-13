@@ -1,0 +1,13 @@
+{
+  "current_season": "2024-25",
+  "seasons": {
+    "2024-25": {
+      "status": "completed",
+      "csv_file": "players_24_25.csv"
+    },
+    "2025-26": {
+      "status": "active",
+      "csv_file": "players_25_26.csv"
+    }
+  }
+}

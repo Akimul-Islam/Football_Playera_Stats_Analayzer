@@ -1,4 +1,5 @@
 import csv
+import json
 import os
 from models import Player, PLAYER_FIELDS, STAT_FIELDS, TEAM_CODES, POSITIONS
 
@@ -15,6 +16,20 @@ PL_COLUMN_MAP = {
     "Saves": "saves",
     "Yellow Cards": "yellow_cards",
     "Red Cards": "red_cards",
+}
+
+POSITION_CORRECTIONS = {
+    ("Emerson", "West Ham United"): "DEF",
+    ("Josh King", "Fulham"): "MID",
+    ("Alex Palmer", "Ipswich Town"): "GKP",
+    ("Marco Asensio", "Aston Villa"): "MID",
+}
+
+ID_POSITION_CORRECTIONS = {
+    "WHU-09": "DEF",
+    "FUL-15": "MID",
+    "IPS-01": "GKP",
+    "AVL-18": "MID",
 }
 
 
@@ -50,6 +65,7 @@ def import_pl_dataset(pl_csv_path):
                     position = str(row.get("Position", "")).strip()
                     if position == "GK":
                         position = "GKP"
+                    position = POSITION_CORRECTIONS.get((name, team), position)
 
                     appearances = _parse_non_negative_int(row.get("Appearances", 0))
 
@@ -64,6 +80,7 @@ def import_pl_dataset(pl_csv_path):
                     club_counts[team] = jersey
 
                     player_id = f"{TEAM_CODES[team]}-{jersey:02d}"
+                    position = ID_POSITION_CORRECTIONS.get(player_id, position)
 
                     stats = {
                         field: _parse_non_negative_int(row.get(raw_col, 0))
@@ -101,7 +118,13 @@ def load_players(filepath, seed_pl_path=None):
                 if "player_id" in fieldnames and "minutes" in fieldnames:
                     for row in reader:
                         try:
-                            players.append(Player.from_dict(row))
+                            p = Player.from_dict(row)
+                            corrected = POSITION_CORRECTIONS.get(
+                                (p.name, p.team),
+                                ID_POSITION_CORRECTIONS.get(p.player_id, p.position),
+                            )
+                            p.position = corrected
+                            players.append(p)
                         except (KeyError, ValueError, TypeError, AttributeError):
                             skipped += 1
                     return players, skipped
@@ -127,6 +150,28 @@ def save_players(filepath, players):
             writer.writeheader()
             for player in players:
                 writer.writerow(player.to_dict())
+        return True
+    except OSError:
+        return False
+
+
+def load_json(filepath):
+    if not os.path.exists(filepath):
+        return None
+    try:
+        with open(filepath, mode="r", encoding="utf-8") as file:
+            return json.load(file)
+    except (OSError, ValueError):
+        return None
+
+
+def save_json(filepath, payload):
+    try:
+        folder = os.path.dirname(filepath)
+        if folder:
+            os.makedirs(folder, exist_ok=True)
+        with open(filepath, mode="w", encoding="utf-8") as file:
+            json.dump(payload, file, indent=2)
         return True
     except OSError:
         return False

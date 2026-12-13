@@ -41,7 +41,7 @@ AVL-14,Kosta Nedeljkovic,Aston Villa,14,DEF,0,0,0,0,0,0,0,0,0,0,0,0,0
 AVL-15,Lamare Bogarde,Aston Villa,15,DEF,0,0,0,0,0,0,0,0,0,0,0,0,0
 AVL-16,Leon Bailey,Aston Villa,16,MID,0,0,0,0,0,0,0,0,0,0,0,0,0
 AVL-17,Lucas Digne,Aston Villa,17,DEF,0,0,0,0,0,0,0,0,0,0,0,0,0
-AVL-18,Marco Asensio,Aston Villa,18,DEF,0,0,0,0,0,0,0,0,0,0,0,0,0
+AVL-18,Marco Asensio,Aston Villa,18,MID,0,0,0,0,0,0,0,0,0,0,0,0,0
 AVL-19,Marcus Rashford,Aston Villa,19,MID,0,0,0,0,0,0,0,0,0,0,0,0,0
 AVL-20,Matty Cash,Aston Villa,20,DEF,0,0,0,0,0,0,0,0,0,0,0,0,0
 AVL-21,Morgan Rogers,Aston Villa,21,MID,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -232,7 +232,7 @@ FUL-11,Issa Diop,Fulham,11,DEF,0,0,0,0,0,0,0,0,0,0,0,0,0
 FUL-12,Jay Stansfield,Fulham,12,FWD,0,0,0,0,0,0,0,0,0,0,0,0,0
 FUL-13,Joachim Andersen,Fulham,13,DEF,0,0,0,0,0,0,0,0,0,0,0,0,0
 FUL-14,Jorge Cuenca,Fulham,14,DEF,0,0,0,0,0,0,0,0,0,0,0,0,0
-FUL-15,Josh King,Fulham,15,GKP,0,0,0,0,0,0,0,0,0,0,0,0,0
+FUL-15,Josh King,Fulham,15,MID,0,0,0,0,0,0,0,0,0,0,0,0,0
 FUL-16,Kenny Tete,Fulham,16,DEF,0,0,0,0,0,0,0,0,0,0,0,0,0
 FUL-17,Martial Godo,Fulham,17,FWD,0,0,0,0,0,0,0,0,0,0,0,0,0
 FUL-18,Raúl Jiménez,Fulham,18,FWD,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -244,7 +244,7 @@ FUL-23,Sasa Lukic,Fulham,23,MID,0,0,0,0,0,0,0,0,0,0,0,0,0
 FUL-24,Timothy Castagne,Fulham,24,DEF,0,0,0,0,0,0,0,0,0,0,0,0,0
 FUL-25,Tom Cairney,Fulham,25,MID,0,0,0,0,0,0,0,0,0,0,0,0,0
 FUL-26,Willian,Fulham,26,FWD,0,0,0,0,0,0,0,0,0,0,0,0,0
-IPS-01,Alex Palmer,Ipswich Town,1,MID,0,0,0,0,0,0,0,0,0,0,0,0,0
+IPS-01,Alex Palmer,Ipswich Town,1,GKP,0,0,0,0,0,0,0,0,0,0,0,0,0
 IPS-02,Ali Al-Hamadi,Ipswich Town,2,FWD,0,0,0,0,0,0,0,0,0,0,0,0,0
 IPS-03,Arijanet Muric,Ipswich Town,3,GKP,0,0,0,0,0,0,0,0,0,0,0,0,0
 IPS-04,Axel Tuanzebe,Ipswich Town,4,DEF,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -509,7 +509,7 @@ WHU-05,Carlos Soler,West Ham United,5,MID,0,0,0,0,0,0,0,0,0,0,0,0,0
 WHU-06,Crysencio Summerville,West Ham United,6,FWD,0,0,0,0,0,0,0,0,0,0,0,0,0
 WHU-07,Danny Ings,West Ham United,7,FWD,0,0,0,0,0,0,0,0,0,0,0,0,0
 WHU-08,Edson Álvarez,West Ham United,8,MID,0,0,0,0,0,0,0,0,0,0,0,0,0
-WHU-09,Emerson,West Ham United,9,GKP,0,0,0,0,0,0,0,0,0,0,0,0,0
+WHU-09,Emerson,West Ham United,9,DEF,0,0,0,0,0,0,0,0,0,0,0,0,0
 WHU-10,Evan Ferguson,West Ham United,10,FWD,0,0,0,0,0,0,0,0,0,0,0,0,0
 WHU-11,Guido Rodríguez,West Ham United,11,MID,0,0,0,0,0,0,0,0,0,0,0,0,0
 WHU-12,James Ward-Prowse,West Ham United,12,MID,0,0,0,0,0,0,0,0,0,0,0,0,0

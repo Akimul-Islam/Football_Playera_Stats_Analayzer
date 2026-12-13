@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
-from models import STAT_FIELDS, SEASONS
+from models import STAT_FIELDS
 
 
 class MatchDayTab(ttk.Frame):
@@ -9,10 +9,9 @@ class MatchDayTab(ttk.Frame):
         self.manager = manager
         self.on_change = on_change
 
-        self.season_var = tk.StringVar(value="2025-26")
         self.season_note_var = tk.StringVar()
         self.player_var = tk.StringVar()
-        self.info_var = tk.StringVar(value="Select a player to see their current season appearances and minutes.")
+        self.info_var = tk.StringVar(value="Select a player to view current season appearances and minutes.")
         self.stat_vars = {}
         for field in STAT_FIELDS:
             default_val = "90" if field == "minutes" else "0"
@@ -21,23 +20,16 @@ class MatchDayTab(ttk.Frame):
         self.build_ui()
 
     def build_ui(self):
-        top_frame = ttk.LabelFrame(self, text="Select Season & Player", padding=8)
+        top_frame = ttk.LabelFrame(self, text="Select Player", padding=8)
         top_frame.pack(fill="x", pady=(0, 10))
 
-        ttk.Label(top_frame, text="Season:").grid(row=0, column=0, sticky="w", padx=4, pady=4)
-        season_combo = ttk.Combobox(
-            top_frame, textvariable=self.season_var, values=SEASONS, state="readonly", width=12
-        )
-        season_combo.grid(row=0, column=1, sticky="w", padx=4, pady=4)
-        season_combo.bind("<<ComboboxSelected>>", lambda e: self.refresh())
-
-        ttk.Label(top_frame, textvariable=self.season_note_var).grid(
-            row=0, column=2, sticky="w", padx=10, pady=4
+        ttk.Label(top_frame, textvariable=self.season_note_var, font=("Arial", 9, "bold")).grid(
+            row=0, column=0, columnspan=3, sticky="w", padx=4, pady=(0, 6)
         )
 
         ttk.Label(top_frame, text="Player:").grid(row=1, column=0, sticky="w", padx=4, pady=4)
         self.player_combo = ttk.Combobox(
-            top_frame, textvariable=self.player_var, state="readonly", width=36
+            top_frame, textvariable=self.player_var, state="readonly", width=40
         )
         self.player_combo.grid(row=1, column=1, columnspan=2, sticky="w", padx=4, pady=4)
         self.player_combo.bind("<<ComboboxSelected>>", self.on_player_selected)
@@ -46,16 +38,16 @@ class MatchDayTab(ttk.Frame):
             row=2, column=0, columnspan=3, sticky="w", padx=4, pady=4
         )
 
-        stats_frame = ttk.LabelFrame(self, text="Enter Match Day Stats (counts as 1 appearance)", padding=8)
+        stats_frame = ttk.LabelFrame(self, text="Match Day Statistics (2-Column Grid — Adds 1 Appearance)", padding=10)
         stats_frame.pack(fill="x", pady=(0, 10))
 
         for index, field in enumerate(STAT_FIELDS):
             row = index % 6
             col = (index // 6) * 2
             label_text = field.replace("_", " ").title() + ":"
-            ttk.Label(stats_frame, text=label_text).grid(row=row, column=col, sticky="w", padx=8, pady=4)
-            ttk.Entry(stats_frame, textvariable=self.stat_vars[field], width=10).grid(
-                row=row, column=col + 1, sticky="w", padx=8, pady=4
+            ttk.Label(stats_frame, text=label_text, width=16).grid(row=row, column=col, sticky="w", padx=10, pady=5)
+            ttk.Entry(stats_frame, textvariable=self.stat_vars[field], width=12).grid(
+                row=row, column=col + 1, sticky="w", padx=10, pady=5
             )
 
         btn_frame = ttk.Frame(self)
@@ -65,12 +57,14 @@ class MatchDayTab(ttk.Frame):
         ttk.Button(btn_frame, text="Reset Stats", command=self.clear_stats).pack(side="left", padx=4)
 
     def refresh(self):
-        season = self.season_var.get()
+        season = self.manager.get_current_season()
         if self.manager.is_season_locked(season):
-            self.season_note_var.set(f"Season {season} is locked (read-only). Select 2025-26 to add match day stats.")
+            self.season_note_var.set(
+                f"Season {season} is Completed (read-only). Switch Active Season View above to an Active season to record matchdays."
+            )
             self.add_btn.state(["disabled"])
         else:
-            self.season_note_var.set(f"Season {season} is open for entering new match day stats.")
+            self.season_note_var.set(f"Season {season} is Active — ready to record new match day statistics.")
             self.add_btn.state(["!disabled"])
 
         labels = self.manager.get_player_labels(season)
@@ -78,7 +72,7 @@ class MatchDayTab(ttk.Frame):
         current = self.player_var.get()
         if current not in labels:
             self.player_var.set("")
-            self.info_var.set(f"Select a player from {season} to view their current appearances and minutes.")
+            self.info_var.set(f"Select a player from {season} to view current appearances and minutes.")
         else:
             self.on_player_selected()
 
@@ -86,7 +80,7 @@ class MatchDayTab(ttk.Frame):
         selected_text = self.player_var.get()
         if not selected_text:
             return
-        season = self.season_var.get()
+        season = self.manager.get_current_season()
         player_id = selected_text.split(" | ")[0]
         player = self.manager.find_player(player_id, season=season)
         if player is not None:
@@ -96,11 +90,11 @@ class MatchDayTab(ttk.Frame):
             )
 
     def on_add(self):
-        season = self.season_var.get()
+        season = self.manager.get_current_season()
         if self.manager.is_season_locked(season):
             messagebox.showerror(
                 "Season Locked",
-                f"Season {season} stats cannot be changed. Please select 2025-26."
+                f"Season {season} is completed and locked. Switch to an Active season.",
             )
             return
 

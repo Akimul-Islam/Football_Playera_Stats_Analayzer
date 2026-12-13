@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
-from models import POSITIONS, SEASONS
+from models import POSITIONS, STAT_FIELDS
 
 
 class PlayersTab(ttk.Frame):
@@ -9,13 +9,19 @@ class PlayersTab(ttk.Frame):
         self.manager = manager
         self.on_change = on_change
 
-        self.season_var = tk.StringVar(value="2024-25")
         self.season_note_var = tk.StringVar()
         self.name_var = tk.StringVar()
         self.team_var = tk.StringVar()
         self.jersey_var = tk.StringVar()
         self.position_var = tk.StringVar()
         self.id_var = tk.StringVar()
+        self.include_stats_var = tk.BooleanVar(value=False)
+        self.init_apps_var = tk.StringVar(value="1")
+        self.init_stat_vars = {
+            field: tk.StringVar(value="90" if field == "minutes" else "0")
+            for field in STAT_FIELDS
+        }
+
         self.search_var = tk.StringVar()
         self.filter_var = tk.StringVar(value="All")
 
@@ -23,46 +29,63 @@ class PlayersTab(ttk.Frame):
         self.build_table()
 
     def build_form(self):
-        season_bar = ttk.Frame(self)
-        season_bar.pack(fill="x", pady=(0, 8))
-        ttk.Label(season_bar, text="Season:").pack(side="left", padx=(0, 4))
-        season_combo = ttk.Combobox(
-            season_bar, textvariable=self.season_var, values=SEASONS, state="readonly", width=10
-        )
-        season_combo.pack(side="left", padx=4)
-        season_combo.bind("<<ComboboxSelected>>", lambda e: self.on_season_changed())
-        ttk.Label(season_bar, textvariable=self.season_note_var).pack(side="left", padx=12)
+        note_bar = ttk.Frame(self)
+        note_bar.pack(fill="x", pady=(0, 6))
+        ttk.Label(note_bar, textvariable=self.season_note_var, font=("Arial", 9, "bold")).pack(side="left")
 
-        form_frame = ttk.LabelFrame(self, text="Create Player (2025-26 Season)", padding=8)
-        form_frame.pack(fill="x", pady=(0, 8))
+        self.form_frame = ttk.LabelFrame(self, text="Create Player", padding=8)
+        self.form_frame.pack(fill="x", pady=(0, 8))
 
-        ttk.Label(form_frame, text="Player Name:").grid(row=0, column=0, sticky="w", padx=4, pady=4)
-        ttk.Entry(form_frame, textvariable=self.name_var, width=22).grid(row=0, column=1, sticky="w", padx=4, pady=4)
+        ttk.Label(self.form_frame, text="Player Name:").grid(row=0, column=0, sticky="w", padx=4, pady=4)
+        ttk.Entry(self.form_frame, textvariable=self.name_var, width=22).grid(row=0, column=1, sticky="w", padx=4, pady=4)
 
-        ttk.Label(form_frame, text="Team:").grid(row=0, column=2, sticky="w", padx=4, pady=4)
+        ttk.Label(self.form_frame, text="Team:").grid(row=0, column=2, sticky="w", padx=4, pady=4)
         self.team_combo = ttk.Combobox(
-            form_frame, textvariable=self.team_var, values=self.manager.get_team_names(), state="readonly", width=22
+            self.form_frame, textvariable=self.team_var, values=self.manager.get_team_names(), state="readonly", width=22
         )
         self.team_combo.grid(row=0, column=3, sticky="w", padx=4, pady=4)
         self.team_combo.bind("<<ComboboxSelected>>", self.update_id_preview)
 
-        ttk.Label(form_frame, text="Jersey (1-99):").grid(row=1, column=0, sticky="w", padx=4, pady=4)
-        ttk.Entry(form_frame, textvariable=self.jersey_var, width=10).grid(row=1, column=1, sticky="w", padx=4, pady=4)
+        ttk.Label(self.form_frame, text="Jersey (1-99):").grid(row=1, column=0, sticky="w", padx=4, pady=4)
+        ttk.Entry(self.form_frame, textvariable=self.jersey_var, width=10).grid(row=1, column=1, sticky="w", padx=4, pady=4)
         self.jersey_var.trace_add("write", self.update_id_preview)
 
-        ttk.Label(form_frame, text="Position:").grid(row=1, column=2, sticky="w", padx=4, pady=4)
+        ttk.Label(self.form_frame, text="Position:").grid(row=1, column=2, sticky="w", padx=4, pady=4)
         self.pos_combo = ttk.Combobox(
-            form_frame, textvariable=self.position_var, values=POSITIONS, state="readonly", width=10
+            self.form_frame, textvariable=self.position_var, values=POSITIONS, state="readonly", width=10
         )
         self.pos_combo.grid(row=1, column=3, sticky="w", padx=4, pady=4)
 
-        ttk.Label(form_frame, text="Generated ID:").grid(row=1, column=4, sticky="w", padx=4, pady=4)
-        ttk.Entry(form_frame, textvariable=self.id_var, state="readonly", width=12).grid(
+        ttk.Label(self.form_frame, text="Generated ID:").grid(row=1, column=4, sticky="w", padx=4, pady=4)
+        ttk.Entry(self.form_frame, textvariable=self.id_var, state="readonly", width=12).grid(
             row=1, column=5, sticky="w", padx=4, pady=4
         )
 
-        btn_frame = ttk.Frame(form_frame)
-        btn_frame.grid(row=2, column=0, columnspan=6, sticky="w", pady=(6, 2))
+        self.init_toggle = ttk.Checkbutton(
+            self.form_frame,
+            text="Include Initial Stats",
+            variable=self.include_stats_var,
+            command=self._toggle_initial_stats,
+        )
+        self.init_toggle.grid(row=0, column=4, columnspan=2, sticky="w", padx=4, pady=4)
+
+        self.init_stats_frame = ttk.Frame(self.form_frame, padding=(4, 6, 4, 2))
+        ttk.Label(self.init_stats_frame, text="Appearances:").grid(row=0, column=0, sticky="w", padx=4, pady=2)
+        ttk.Entry(self.init_stats_frame, textvariable=self.init_apps_var, width=7).grid(
+            row=0, column=1, sticky="w", padx=4, pady=2
+        )
+
+        for idx, field in enumerate(STAT_FIELDS):
+            r = 1 + (idx // 6)
+            c = (idx % 6) * 2
+            lbl = field.replace("_", " ").title() + ":"
+            ttk.Label(self.init_stats_frame, text=lbl).grid(row=r, column=c, sticky="w", padx=4, pady=2)
+            ttk.Entry(self.init_stats_frame, textvariable=self.init_stat_vars[field], width=7).grid(
+                row=r, column=c + 1, sticky="w", padx=4, pady=2
+            )
+
+        btn_frame = ttk.Frame(self.form_frame)
+        btn_frame.grid(row=3, column=0, columnspan=6, sticky="w", pady=(6, 2))
         self.create_btn = ttk.Button(btn_frame, text="Create", command=self.on_create)
         self.create_btn.pack(side="left", padx=4)
         ttk.Button(btn_frame, text="Clear Form", command=self.clear_form).pack(side="left", padx=4)
@@ -78,6 +101,12 @@ class PlayersTab(ttk.Frame):
         ).pack(side="left", padx=4)
         ttk.Button(search_frame, text="Search", command=self.on_search).pack(side="left", padx=4)
         ttk.Button(search_frame, text="Refresh", command=self.on_show_all).pack(side="left", padx=4)
+
+    def _toggle_initial_stats(self):
+        if self.include_stats_var.get():
+            self.init_stats_frame.grid(row=2, column=0, columnspan=6, sticky="ew", pady=(4, 2))
+        else:
+            self.init_stats_frame.grid_forget()
 
     def build_table(self):
         table_frame = ttk.Frame(self)
@@ -98,11 +127,6 @@ class PlayersTab(ttk.Frame):
 
         self.tree.pack(side="left", fill="both", expand=True)
         scrollbar.pack(side="right", fill="y")
-
-    def on_season_changed(self):
-        self.search_var.set("")
-        self.filter_var.set("All")
-        self.refresh()
 
     def update_id_preview(self, *args):
         preview = self.manager.preview_player_id(self.team_var.get(), self.jersey_var.get())
@@ -128,27 +152,39 @@ class PlayersTab(ttk.Frame):
             )
 
     def refresh(self):
-        season = self.season_var.get()
+        season = self.manager.get_current_season()
+        self.form_frame.configure(text=f"Create Player ({season})")
         if self.manager.is_season_locked(season):
             self.season_note_var.set(
-                f"Season {season} stats are locked (delete is allowed). Switch to 2025-26 to create new players."
+                f"Season {season} is Completed (stats locked; player deletion allowed). Switch to an Active season to create players."
             )
             self.create_btn.state(["disabled"])
         else:
-            self.season_note_var.set(f"Season {season} is editable (create, search, delete, and add match day stats).")
+            self.season_note_var.set(
+                f"Season {season} is Active (create players, toggle optional initial stats, search, and delete)."
+            )
             self.create_btn.state(["!disabled"])
 
-        self.fill_table(self.manager.get_all_players(season))
+        kw = self.search_var.get().strip()
+        pos_f = self.filter_var.get()
+        if kw or pos_f != "All":
+            self.fill_table(self.manager.search_players(kw, pos_f, season=season))
+        else:
+            self.fill_table(self.manager.get_all_players(season))
 
     def on_create(self):
-        season = self.season_var.get()
+        season = self.manager.get_current_season()
         try:
+            stat_texts = {f: var.get() for f, var in self.init_stat_vars.items()}
             player = self.manager.create_player(
                 self.name_var.get(),
                 self.team_var.get(),
                 self.jersey_var.get(),
                 self.position_var.get(),
                 season=season,
+                include_initial_stats=self.include_stats_var.get(),
+                appearances_text=self.init_apps_var.get(),
+                stat_texts=stat_texts,
             )
             messagebox.showinfo("Success", f"Player created in {season} with ID {player.player_id}")
             self.clear_form()
@@ -157,7 +193,7 @@ class PlayersTab(ttk.Frame):
             messagebox.showerror("Invalid input", str(error))
 
     def on_delete(self):
-        season = self.season_var.get()
+        season = self.manager.get_current_season()
         selected = self.tree.focus()
         if not selected:
             messagebox.showerror("No selection", "Please select a player in the table to delete")
@@ -177,7 +213,7 @@ class PlayersTab(ttk.Frame):
             messagebox.showerror("Invalid input", str(error))
 
     def on_search(self):
-        season = self.season_var.get()
+        season = self.manager.get_current_season()
         results = self.manager.search_players(self.search_var.get(), self.filter_var.get(), season=season)
         self.fill_table(results)
         if len(results) == 0:
@@ -194,3 +230,6 @@ class PlayersTab(ttk.Frame):
         self.jersey_var.set("")
         self.position_var.set("")
         self.id_var.set("")
+        self.init_apps_var.set("1")
+        for field in STAT_FIELDS:
+            self.init_stat_vars[field].set("90" if field == "minutes" else "0")

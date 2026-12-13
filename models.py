@@ -3,6 +3,17 @@ LOCKED_SEASONS = ("2024-25",)
 
 POSITIONS = ("GKP", "DEF", "MID", "FWD")
 
+TIER_NAMES = {
+    0: "Developing",
+    1: "Solid",
+    2: "Elite",
+}
+
+PROJECTION_38_APPS = "38-Match (Apps >= 3)"
+PROJECTION_PER90_MINS = "Per-90 (Min >= 450)"
+PROJECTION_MODES = (PROJECTION_38_APPS, PROJECTION_PER90_MINS)
+DEFAULT_PROJECTION_MODE = PROJECTION_38_APPS
+
 STAT_FIELDS = (
     "minutes",
     "goals",
@@ -22,7 +33,8 @@ PLAYER_FIELDS = ("player_id", "name", "team", "jersey", "position", "appearances
 
 TOTAL_MATCHDAYS = 38
 SEASON_MINUTES = TOTAL_MATCHDAYS * 90
-MIN_MINUTES = 270
+MIN_APPEARANCES = 3
+ML_MIN_MINUTES = 450
 MAX_JERSEY = 99
 
 TEAM_CODES = {
@@ -61,13 +73,6 @@ MAX_PER_MATCHDAY = {
     "saves": 20,
     "yellow_cards": 2,
     "red_cards": 1,
-}
-
-WEIGHTS = {
-    "FWD": {"goals": 5, "assists": 4, "shots": 0.5, "yellow_cards": -1, "red_cards": -3},
-    "MID": {"goals": 4, "assists": 5, "passes": 0.05, "tackles": 2, "interceptions": 2, "yellow_cards": -1, "red_cards": -3},
-    "DEF": {"goals": 4, "assists": 3, "clean_sheets": 5, "tackles": 3, "interceptions": 3, "clearances": 0.5, "yellow_cards": -1, "red_cards": -3},
-    "GKP": {"clean_sheets": 5, "saves": 1, "yellow_cards": -1, "red_cards": -3},
 }
 
 
