@@ -25,13 +25,6 @@ POSITION_CORRECTIONS = {
     ("Marco Asensio", "Aston Villa"): "MID",
 }
 
-ID_POSITION_CORRECTIONS = {
-    "WHU-09": "DEF",
-    "FUL-15": "MID",
-    "IPS-01": "GKP",
-    "AVL-18": "MID",
-}
-
 
 def _parse_non_negative_int(value):
     if value is None:
@@ -80,7 +73,6 @@ def import_pl_dataset(pl_csv_path):
                     club_counts[team] = jersey
 
                     player_id = f"{TEAM_CODES[team]}-{jersey:02d}"
-                    position = ID_POSITION_CORRECTIONS.get(player_id, position)
 
                     stats = {
                         field: _parse_non_negative_int(row.get(raw_col, 0))
@@ -119,11 +111,7 @@ def load_players(filepath, seed_pl_path=None):
                     for row in reader:
                         try:
                             p = Player.from_dict(row)
-                            corrected = POSITION_CORRECTIONS.get(
-                                (p.name, p.team),
-                                ID_POSITION_CORRECTIONS.get(p.player_id, p.position),
-                            )
-                            p.position = corrected
+                            p.position = POSITION_CORRECTIONS.get((p.name, p.team), p.position)
                             players.append(p)
                         except (KeyError, ValueError, TypeError, AttributeError):
                             skipped += 1

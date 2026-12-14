@@ -26,7 +26,7 @@ Evaluating football players mid-season across heterogeneous tactical roles suffe
 ### 1.4 Key Technical Contributions
 - **Pure-ML Unclipped Axis Scoring & Tier-First Ranking:** Continuous projection $\text{raw}_i = (\mathbf{z}_i - \boldsymbol{\mu}_{\text{Low}}) \cdot \vec{u}$ scaled via unclipped positional min-max normalization so only the single #1 performer per position achieves `100.0` (zero artificial clipping ties), sorted strictly by `(ML Tier desc, ML Score desc)`.
 - **Leave-One-Out Peer KNN Confidence:** Queries $k + 4$ nearest neighbors, drops any record matching the target player's identity, and aggregates inverse-distance votes over $k$ distinct peers to eliminate artificial `100.0%` self-distance confidence inflation.
-- **Forensic Data Audit & Feature Curation:** Identification and correction of **4 mislabeled Premier League records** (`WHU-09` Emerson $\rightarrow$ `DEF`, `FUL-15` Josh King $\rightarrow$ `MID`, `IPS-01` Alex Palmer $\rightarrow$ `GKP`, `AVL-18` Marco Asensio $\rightarrow$ `MID`), exclusion of `< 911`-minute zero-truncated `passes` and `interceptions`, and consolidation of cards into `discipline_penalty = yellow_cards + 3 * red_cards`.
+- **Forensic Data Audit & Feature Curation:** Identification and correction of **4 mislabeled Premier League records** (`WHU-33` Emerson $\rightarrow$ `DEF`, `FUL-24` Josh King $\rightarrow$ `MID`, `IPS-31` Alex Palmer $\rightarrow$ `GKP`, `AVL-21` Marco Asensio $\rightarrow$ `MID`), exclusion of `< 911`-minute zero-truncated `passes` and `interceptions`, and consolidation of cards into `discipline_penalty = yellow_cards + 3 * red_cards`.
 - **Leak-Free Dual Validation Suite:** `sklearn.pipeline.Pipeline` encapsulating `StandardScaler` and distance-weighted `KNeighborsClassifier` across Regular 80/20 and 10-Fold CV with full per-class precision/recall/F1 breakdowns.
 
 ---
@@ -127,13 +127,13 @@ User Input (GUI Tabs / Global Season Bar / Projection Mode Selector)
 
 1. **Correction of 4 Corrupted Position Labels in Source Data:**
    Auditing goalkeeper vs. outfield stat profiles and tactical roles identified four mislabeled records in the raw CSV, all corrected deterministically in `data/players_24_25.csv`, `data/players_25_26.csv`, and `file_handler.py`:
-   - **`WHU-09` — Emerson (West Ham United):** Raw label `GKP` despite `31` apps, `2126` mins, `2` goals, `16` shots, `1001` passes, `60` tackles, and `0` saves $\rightarrow$ corrected to **`DEF`**.
-   - **`FUL-15` — Josh King (Fulham):** Raw label `GKP` despite `8` apps, `126` mins, `3` shots, `7` tackles, and `0` saves $\rightarrow$ corrected to **`MID`**.
-   - **`IPS-01` — Alex Palmer (Ipswich Town):** Raw label `MID` despite `13` apps, `1170` mins (`90.0` mins/app), `0` shots/passes/tackles, and `45` saves $\rightarrow$ corrected to **`GKP`**.
-   - **`AVL-18` — Marco Asensio (Aston Villa):** Raw label `DEF` despite `13` apps, `745` mins, `3` goals, `1` assist, `24` shots, and only `3` clearances $\rightarrow$ corrected to **`MID`** (attacking midfielder).
+   - **`WHU-33` — Emerson (West Ham United):** Raw label `GKP` despite `31` apps, `2126` mins, `2` goals, `16` shots, `1001` passes, `60` tackles, and `0` saves $\rightarrow$ corrected to **`DEF`**.
+   - **`FUL-24` — Josh King (Fulham):** Raw label `GKP` despite `8` apps, `126` mins, `3` shots, `7` tackles, and `0` saves $\rightarrow$ corrected to **`MID`**.
+   - **`IPS-31` — Alex Palmer (Ipswich Town):** Raw label `MID` despite `13` apps, `1170` mins (`90.0` mins/app), `0` shots/passes/tackles, and `45` saves $\rightarrow$ corrected to **`GKP`**.
+   - **`AVL-21` — Marco Asensio (Aston Villa):** Raw label `DEF` despite `13` apps, `745` mins, `3` goals, `1` assist, `24` shots, and only `3` clearances $\rightarrow$ corrected to **`MID`** (attacking midfielder).
 
 2. **Exclusion of `passes` and `interceptions` Due to Upstream `< 911`-Minute Truncation:**
-   - Out of **244** players with `minutes < 911`, **244 (100.0%)** have `passes == 0` and **244 (100.0%)** have `interceptions == 0` (the hard cutoff occurs at `CHE-02` Christopher Nkunku with `911` minutes, `547` passes, `12` interceptions).
+   - Out of **244** players with `minutes < 911`, **244 (100.0%)** have `passes == 0` and **244 (100.0%)** have `interceptions == 0` (the hard cutoff occurs at `CHE-18` Christopher Nkunku with `911` minutes, `547` passes, `12` interceptions).
    - Within the default `Appearances >= 3` outfield cohort, **175 / 175** players with `< 911` minutes contain artificial zeros for `passes` and `interceptions`, depressing outfield minute correlations (`passes` $r = 0.681$, `interceptions` $r = 0.611$ vs. non-truncated `tackles` $r = 0.771$). Both columns are excluded from ML feature spaces and Leaderboard views.
 
 3. **Consolidation of Cards into `discipline_penalty = yellow_cards + 3 * red_cards`:**
@@ -342,50 +342,50 @@ All experimental tables below were computed directly from `ml_engine.py` on the 
 
 | Rank | ID | Player | Club | Apps | Mins | Key 38-Match Projected Stats | ML Tier | LOO Conf % | ML Score |
 | :---: | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: |
-| 1 | `SOU-04` | Alex McCarthy | Southampton | 5 | 450 | Proj.Saves: 182.4, Proj.CS: 0.0, Proj.Clr: 22.8, Proj.Disc: 0.0 | **Elite** | 100.0% | **100.0** |
-| 2 | `SOU-17` | Joe Lumley | Southampton | 3 | 270 | Proj.Saves: 164.7, Proj.CS: 0.0, Proj.Clr: 63.3, Proj.Disc: 0.0 | **Elite** | 100.0% | **92.7** |
-| 3 | `TOT-13` | Fraser Forster | Tottenham Hotspur | 7 | 630 | Proj.Saves: 157.4, Proj.CS: 5.4, Proj.Clr: 38.0, Proj.Disc: 0.0 | **Elite** | 100.0% | **77.3** |
-| 4 | `LEI-19` | Mads Hermansen | Leicester City | 27 | 2385 | Proj.Saves: 145.0, Proj.CS: 1.4, Proj.Clr: 46.4, Proj.Disc: 1.4 | **Elite** | 100.0% | **75.2** |
-| 5 | `WOL-27` | Sam Johnstone | Wolverhampton Wanderers | 7 | 630 | Proj.Saves: 124.9, Proj.CS: 0.0, Proj.Clr: 48.9, Proj.Disc: 0.0 | **Elite** | 83.8% | **74.4** |
+| 1 | `SOU-01` | Alex McCarthy | Southampton | 5 | 450 | Proj.Saves: 182.4, Proj.CS: 0.0, Proj.Clr: 22.8, Proj.Disc: 0.0 | **Elite** | 100.0% | **100.0** |
+| 2 | `SOU-13` | Joe Lumley | Southampton | 3 | 270 | Proj.Saves: 164.7, Proj.CS: 0.0, Proj.Clr: 63.3, Proj.Disc: 0.0 | **Elite** | 100.0% | **92.7** |
+| 3 | `TOT-20` | Fraser Forster | Tottenham Hotspur | 7 | 630 | Proj.Saves: 157.4, Proj.CS: 5.4, Proj.Clr: 38.0, Proj.Disc: 0.0 | **Elite** | 100.0% | **77.3** |
+| 4 | `LEI-30` | Mads Hermansen | Leicester City | 27 | 2385 | Proj.Saves: 145.0, Proj.CS: 1.4, Proj.Clr: 46.4, Proj.Disc: 1.4 | **Elite** | 100.0% | **75.2** |
+| 5 | `WOL-31` | Sam Johnstone | Wolverhampton Wanderers | 7 | 630 | Proj.Saves: 124.9, Proj.CS: 0.0, Proj.Clr: 48.9, Proj.Disc: 0.0 | **Elite** | 83.8% | **74.4** |
 
 #### Top 5 `DEF` Players (`2024-25`, Default `38-Match (Apps >= 3)` Mode)
 
 | Rank | ID | Player | Club | Apps | Mins | Key 38-Match Projected Stats | ML Tier | LOO Conf % | ML Score |
 | :---: | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: |
-| 1 | `FUL-04` | Antonee Robinson | Fulham | 36 | 3167 | Proj.CS: 5.3, Proj.Tkl: 100.3, Proj.Clr: 129.8, Proj.G+A: 10.6 | **Elite** | 100.0% | **100.0** |
-| 2 | `CRY-09` | Daniel Muñoz | Crystal Palace | 37 | 3233 | Proj.CS: 11.3, Proj.Tkl: 126.3, Proj.Clr: 96.5, Proj.G+A: 9.2 | **Elite** | 79.8% | **90.3** |
-| 3 | `WOL-25` | Rayan Aït-Nouri | Wolverhampton Wanderers | 37 | 3127 | Proj.CS: 0.0, Proj.Tkl: 91.4, Proj.Clr: 67.8, Proj.G+A: 11.3 | **Elite** | 100.0% | **79.5** |
-| 4 | `LIV-21` | Trent Alexander-Arnold | Liverpool | 33 | 2377 | Proj.CS: 4.6, Proj.Tkl: 82.9, Proj.Clr: 55.3, Proj.G+A: 10.4 | **Elite** | 100.0% | **77.5** |
-| 5 | `NEW-13` | Lewis Hall | Newcastle United | 27 | 2192 | Proj.CS: 9.9, Proj.Tkl: 81.6, Proj.Clr: 71.8, Proj.G+A: 5.6 | **Elite** | 100.0% | **68.6** |
+| 1 | `FUL-33` | Antonee Robinson | Fulham | 36 | 3167 | Proj.CS: 5.3, Proj.Tkl: 100.3, Proj.Clr: 129.8, Proj.G+A: 10.6 | **Elite** | 100.0% | **100.0** |
+| 2 | `CRY-12` | Daniel Muñoz | Crystal Palace | 37 | 3233 | Proj.CS: 11.3, Proj.Tkl: 126.3, Proj.Clr: 96.5, Proj.G+A: 9.2 | **Elite** | 79.8% | **90.3** |
+| 3 | `WOL-03` | Rayan Aït-Nouri | Wolverhampton Wanderers | 37 | 3127 | Proj.CS: 0.0, Proj.Tkl: 91.4, Proj.Clr: 67.8, Proj.G+A: 11.3 | **Elite** | 100.0% | **79.5** |
+| 4 | `LIV-66` | Trent Alexander-Arnold | Liverpool | 33 | 2377 | Proj.CS: 4.6, Proj.Tkl: 82.9, Proj.Clr: 55.3, Proj.G+A: 10.4 | **Elite** | 100.0% | **77.5** |
+| 5 | `NEW-20` | Lewis Hall | Newcastle United | 27 | 2192 | Proj.CS: 9.9, Proj.Tkl: 81.6, Proj.Clr: 71.8, Proj.G+A: 5.6 | **Elite** | 100.0% | **68.6** |
 
 #### Top 5 `MID` Players (`2024-25`, Default `38-Match (Apps >= 3)` Mode)
 
 | Rank | ID | Player | Club | Apps | Mins | Key 38-Match Projected Stats | ML Tier | LOO Conf % | ML Score |
 | :---: | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: |
-| 1 | `LIV-19` | Mohamed Salah | Liverpool | 38 | 3377 | Proj.G: 29.0, Proj.A: 18.0, Proj.Shots: 130.0, Proj.Tkl: 21.0 | **Elite** | 100.0% | **100.0** |
-| 2 | `CHE-03` | Cole Palmer | Chelsea | 37 | 3195 | Proj.G: 15.4, Proj.A: 8.2, Proj.Shots: 129.4, Proj.Tkl: 34.9 | **Elite** | 100.0% | **67.7** |
-| 3 | `BRE-02` | Bryan Mbeumo | Brentford | 38 | 3415 | Proj.G: 20.0, Proj.A: 7.0, Proj.Shots: 85.0, Proj.Tkl: 49.0 | **Elite** | 100.0% | **65.2** |
-| 4 | `WOL-19` | Matheus Cunha | Wolverhampton Wanderers | 33 | 2600 | Proj.G: 17.3, Proj.A: 6.9, Proj.Shots: 126.7, Proj.Tkl: 43.8 | **Elite** | 100.0% | **65.2** |
-| 5 | `MUN-07` | Bruno Fernandes | Manchester United | 36 | 3024 | Proj.G: 8.4, Proj.A: 10.6, Proj.Shots: 101.3, Proj.Tkl: 88.7 | **Elite** | 100.0% | **65.1** |
+| 1 | `LIV-11` | Mohamed Salah | Liverpool | 38 | 3377 | Proj.G: 29.0, Proj.A: 18.0, Proj.Shots: 130.0, Proj.Tkl: 21.0 | **Elite** | 100.0% | **100.0** |
+| 2 | `CHE-20` | Cole Palmer | Chelsea | 37 | 3195 | Proj.G: 15.4, Proj.A: 8.2, Proj.Shots: 129.4, Proj.Tkl: 34.9 | **Elite** | 100.0% | **67.7** |
+| 3 | `BRE-19` | Bryan Mbeumo | Brentford | 38 | 3415 | Proj.G: 20.0, Proj.A: 7.0, Proj.Shots: 85.0, Proj.Tkl: 49.0 | **Elite** | 100.0% | **65.2** |
+| 4 | `WOL-10` | Matheus Cunha | Wolverhampton Wanderers | 33 | 2600 | Proj.G: 17.3, Proj.A: 6.9, Proj.Shots: 126.7, Proj.Tkl: 43.8 | **Elite** | 100.0% | **65.2** |
+| 5 | `MUN-08` | Bruno Fernandes | Manchester United | 36 | 3024 | Proj.G: 8.4, Proj.A: 10.6, Proj.Shots: 101.3, Proj.Tkl: 88.7 | **Elite** | 100.0% | **65.1** |
 
 #### Top 5 `FWD` Players (`2024-25`, Default `38-Match (Apps >= 3)` Mode)
 
 | Rank | ID | Player | Club | Apps | Mins | Key 38-Match Projected Stats | ML Tier | LOO Conf % | ML Score |
 | :---: | :---: | :--- | :--- | :---: | :---: | :--- | :---: | :---: | :---: |
-| 1 | `MCI-06` | Erling Haaland | Manchester City | 31 | 2741 | Proj.G: 27.0, Proj.A: 3.7, Proj.Shots: 132.4, Proj.Tkl: 13.5 | **Elite** | 100.0% | **100.0** |
-| 2 | `AVL-22` | Ollie Watkins | Aston Villa | 38 | 2610 | Proj.G: 16.0, Proj.A: 8.0, Proj.Shots: 84.0, Proj.Tkl: 10.0 | **Elite** | 100.0% | **81.1** |
-| 3 | `NEW-01` | Alexander Isak | Newcastle United | 34 | 2769 | Proj.G: 25.7, Proj.A: 0.0, Proj.Shots: 110.6, Proj.Tkl: 13.4 | **Elite** | 100.0% | **78.0** |
-| 4 | `ARS-12` | Kai Havertz | Arsenal | 23 | 1874 | Proj.G: 14.9, Proj.A: 5.0, Proj.Shots: 87.6, Proj.Tkl: 26.4 | **Elite** | 64.0% | **76.8** |
-| 5 | `BRE-27` | Yoane Wissa | Brentford | 35 | 2927 | Proj.G: 20.6, Proj.A: 0.0, Proj.Shots: 97.7, Proj.Tkl: 23.9 | **Elite** | 58.9% | **70.4** |
+| 1 | `MCI-09` | Erling Haaland | Manchester City | 31 | 2741 | Proj.G: 27.0, Proj.A: 3.7, Proj.Shots: 132.4, Proj.Tkl: 13.5 | **Elite** | 100.0% | **100.0** |
+| 2 | `AVL-11` | Ollie Watkins | Aston Villa | 38 | 2610 | Proj.G: 16.0, Proj.A: 8.0, Proj.Shots: 84.0, Proj.Tkl: 10.0 | **Elite** | 100.0% | **81.1** |
+| 3 | `NEW-14` | Alexander Isak | Newcastle United | 34 | 2769 | Proj.G: 25.7, Proj.A: 0.0, Proj.Shots: 110.6, Proj.Tkl: 13.4 | **Elite** | 100.0% | **78.0** |
+| 4 | `ARS-29` | Kai Havertz | Arsenal | 23 | 1874 | Proj.G: 14.9, Proj.A: 5.0, Proj.Shots: 87.6, Proj.Tkl: 26.4 | **Elite** | 64.0% | **76.8** |
+| 5 | `BRE-11` | Yoane Wissa | Brentford | 35 | 2927 | Proj.G: 20.6, Proj.A: 0.0, Proj.Shots: 97.7, Proj.Tkl: 23.9 | **Elite** | 58.9% | **70.4** |
 
 #### Example Top-3 KNN Similar Player Recommendations (`38-Match, Apps >= 3`)
 
 | Target Player | Pos | Club | LOO ML Tier (Conf %, ML Score) | #1 Similar Peer | #2 Similar Peer | #3 Similar Peer |
 | :--- | :---: | :--- | :---: | :--- | :--- | :--- |
-| **Mohamed Salah** (`LIV-19`) | `MID` | Liverpool | Elite (`100.0%`, `100.0`) | Bryan Mbeumo (Brentford, `18.1%`, `d=4.512`) | Matheus Cunha (Wolverhampton Wanderers, `17.0%`, `d=4.888`) | Cole Palmer (Chelsea, `16.9%`, `d=4.909`) |
-| **Erling Haaland** (`MCI-06`) | `FWD` | Manchester City | Elite (`100.0%`, `100.0`) | Alexander Isak (Newcastle United, `34.5%`, `d=1.902`) | Chris Wood (Nottingham Forest, `29.8%`, `d=2.358`) | Yoane Wissa (Brentford, `27.9%`, `d=2.582`) |
-| **Virgil van Dijk** (`LIV-22`) | `DEF` | Liverpool | Solid (`100.0%`, `34.8`) | Murillo (Nottingham Forest, `39.9%`, `d=1.505`) | Gabriel Magalhães (Arsenal, `38.9%`, `d=1.568`) | William Saliba (Arsenal, `37.2%`, `d=1.689`) |
-| **Matz Sels** (`NFO-11`) | `GKP` | Nottingham Forest | Developing (`100.0%`, `29.5`) | Kepa (Bournemouth, `54.6%`, `d=0.831`) | Robert Sánchez (Chelsea, `50.3%`, `d=0.990`) | Nick Pope (Newcastle United, `49.1%`, `d=1.037`) |
+| **Mohamed Salah** (`LIV-11`) | `MID` | Liverpool | Elite (`100.0%`, `100.0`) | Bryan Mbeumo (Brentford, `18.1%`, `d=4.512`) | Matheus Cunha (Wolverhampton Wanderers, `17.0%`, `d=4.888`) | Cole Palmer (Chelsea, `16.9%`, `d=4.909`) |
+| **Erling Haaland** (`MCI-09`) | `FWD` | Manchester City | Elite (`100.0%`, `100.0`) | Alexander Isak (Newcastle United, `34.5%`, `d=1.902`) | Chris Wood (Nottingham Forest, `29.8%`, `d=2.358`) | Yoane Wissa (Brentford, `27.9%`, `d=2.582`) |
+| **Virgil van Dijk** (`LIV-04`) | `DEF` | Liverpool | Solid (`100.0%`, `34.8`) | Murillo (Nottingham Forest, `39.9%`, `d=1.505`) | Gabriel Magalhães (Arsenal, `38.9%`, `d=1.568`) | William Saliba (Arsenal, `37.2%`, `d=1.689`) |
+| **Matz Sels** (`NFO-26`) | `GKP` | Nottingham Forest | Developing (`100.0%`, `29.5`) | Kepa (Bournemouth, `54.6%`, `d=0.831`) | Robert Sánchez (Chelsea, `50.3%`, `d=0.990`) | Nick Pope (Newcastle United, `49.1%`, `d=1.037`) |
 
 ### 5.6 Figure Inventory *(For IEEE Paper Figures — `MLEvaluationTab`)*
 
@@ -466,7 +466,7 @@ python3 main.py
 ### 7.4 Summary of Automated Verification Checks Passed
 Automated verification against `data/players_24_25.csv` and `ml_engine.py` confirmed:
 - Legacy `WEIGHTS`, manual `np.dot` scoring, `Rank By`, and `W.Score` / `Passes` / `Int` leaderboard columns completely removed.
-- All 4 audited position fixes verified (`WHU-09` $\rightarrow$ `DEF`, `FUL-15` $\rightarrow$ `MID`, `IPS-01` $\rightarrow$ `GKP`, `AVL-18` $\rightarrow$ `MID`).
+- All 4 audited position fixes verified (`WHU-33` $\rightarrow$ `DEF`, `FUL-24` $\rightarrow$ `MID`, `IPS-31` $\rightarrow$ `GKP`, `AVL-21` $\rightarrow$ `MID`).
 - Exact cohort parity between `Leaderboard` and `ML Evaluation` in both `38-Match (Apps >= 3)` (`n = 506`) and `Per-90 (Min >= 450)` (`n = 397`) modes.
 - Zero artificial clipping ties (`ML Score == 100.0` achieved by exactly 1 player per position) and strict `(ML Tier desc, ML Score desc)` ordering.
 - Zero self-neighbor ($d = 0$) KNN confidence leakage via leave-one-out distinct-peer voting.
